@@ -20,7 +20,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public override string Name => "Release Check";
 
     public override string Description =>
-        "Signale sur le tableau de bord qu'une nouvelle version de Jellyfin est disponible et affiche ses nouveautés traduites.";
+        "Shows on the dashboard when a new Jellyfin release is available and displays its translated release notes.";
 
     // Ne jamais changer : Jellyfin identifie le plugin et sa configuration par ce GUID.
     public override Guid Id => Guid.Parse("514746b0-a95a-4aee-90cb-8c56ad432a31");

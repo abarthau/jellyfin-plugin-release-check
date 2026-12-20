@@ -9,9 +9,10 @@ from pathlib import Path
 PLUGIN = {
     "guid": "514746b0-a95a-4aee-90cb-8c56ad432a31",
     "name": "Release Check",
-    "overview": "Signale les nouvelles versions de Jellyfin et traduit leurs nouveautés",
-    "description": "Affiche sur le tableau de bord qu'une nouvelle version de Jellyfin est disponible "
-    "et présente ses notes de version traduites dans la langue de l'interface (Google, LibreTranslate ou DeepL).",
+    "overview": "Tells you when a new Jellyfin release is out and translates its release notes",
+    "description": "Shows on the dashboard when a new Jellyfin release is available and displays its release notes "
+    "translated into your interface language (Google, LibreTranslate or DeepL). Notifies administrators in their "
+    "Jellyfin sessions and, optionally, via ntfy, Discord, Telegram or a webhook.",
     "category": "General",
     # Image affichée par Jellyfin dans le catalogue et la liste des plugins installés.
     "imageUrl": "https://raw.githubusercontent.com/abarthau/jellyfin-plugin-release-check/main/docs/images/logo.png",

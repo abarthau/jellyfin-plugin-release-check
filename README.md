@@ -1,114 +1,114 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="Release Check : les nouveautés de Jellyfin sur votre tableau de bord, dans votre langue" width="100%">
+  <img src="docs/images/banner-en.svg" alt="Release Check: what's new in Jellyfin, right on your dashboard, in your language" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/abarthau/jellyfin-plugin-release-check/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/abarthau/jellyfin-plugin-release-check?label=version&color=8a5cf0"></a>
+  <a href="https://github.com/abarthau/jellyfin-plugin-release-check/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/abarthau/jellyfin-plugin-release-check?label=release&color=8a5cf0"></a>
   <img alt="Jellyfin 12.4+" src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc">
-  <a href="LICENSE"><img alt="Licence GPL-3.0" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
-  <a href="https://github.com/abarthau/jellyfin-plugin-release-check/wiki"><img alt="Documentation" src="https://img.shields.io/badge/documentation-wiki-555"></a>
+  <a href="LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
+  <a href="https://github.com/abarthau/jellyfin-plugin-release-check/wiki/English"><img alt="Documentation" src="https://img.shields.io/badge/docs-wiki-555"></a>
 </p>
 
-<p align="center"><b>🇫🇷 Français</b> · <a href="README.en.md">🇬🇧 English</a></p>
+<p align="center"><b>🇬🇧 English</b> · <a href="README.fr.md">🇫🇷 Français</a></p>
 
-# Release Check pour Jellyfin
+# Release Check for Jellyfin
 
-Plugin Jellyfin qui :
+A Jellyfin plugin that:
 
-- **signale sur le tableau de bord** qu'une nouvelle version de Jellyfin est disponible (bandeau en haut du tableau de bord, visible des administrateurs) ;
-- **affiche à la demande les nouveautés** de toutes les versions plus récentes que celle installée, **traduites dans la langue de l'interface** de chaque administrateur, avec un bouton pour revenir au texte original ;
-- ajoute une entrée au **journal d'activité** à chaque nouvelle version (désactivable) ;
-- **prévient les administrateurs** : message dans leurs sessions Jellyfin (navigateur, mobile, TV), et en option notification **ntfy**, **Discord**, **Telegram** ou **webhook** avec un extrait des nouveautés traduites.
+- **shows a banner on the dashboard** when a new Jellyfin release is available (at the top of the dashboard home page, for administrators);
+- **displays the release notes on demand** for every version newer than the installed one, **translated into each administrator's interface language**, with a button to switch back to the original text;
+- adds an entry to the **activity log** for each new release (can be turned off);
+- **notifies administrators**: a message in their Jellyfin sessions (web, mobile, TV), and optionally a **ntfy**, **Discord**, **Telegram** or **webhook** notification with an excerpt of the translated release notes.
 
-Les versions sont lues sur GitHub (dépôt `jellyfin/jellyfin` par défaut). Le bandeau, la fenêtre des nouveautés et la page du plugin sont traduits en français, anglais, allemand, espagnol, italien, portugais et néerlandais ; les notes de version sont traduites dans n'importe quelle langue prise en charge par le service choisi.
+Releases are read from GitHub (`jellyfin/jellyfin` by default). The banner, the release notes window and the plugin page are available in English, French, German, Spanish, Italian, Portuguese and Dutch; release notes can be translated into any language supported by the chosen service.
 
-<p align="center"><img src="docs/images/how-it-works.svg" alt="Fonctionnement : GitHub, Release Check, puis bandeau, page du plugin et journal d'activité" width="760"></p>
+<p align="center"><img src="docs/images/how-it-works-en.svg" alt="How it works: GitHub, Release Check, then dashboard banner, plugin page and activity log" width="760"></p>
 
-📖 Documentation complète : [wiki du projet](https://github.com/abarthau/jellyfin-plugin-release-check/wiki).
+📖 Full documentation: [project wiki](https://github.com/abarthau/jellyfin-plugin-release-check/wiki/English).
 
 ## Installation
 
-### Depuis le dépôt de plugins (recommandé)
+### From the plugin repository (recommended)
 
-1. Dans Jellyfin : **Tableau de bord → Plugins → Dépôts → +**.
-2. Nom : `Release Check`, adresse :
+1. In Jellyfin: **Dashboard → Plugins → Repositories → +**.
+2. Name: `Release Check`, URL:
    `https://raw.githubusercontent.com/abarthau/jellyfin-plugin-release-check/main/manifest.json`
-3. Dans le **Catalogue**, installez **Release Check**, puis redémarrez Jellyfin.
+3. In the **Catalog**, install **Release Check**, then restart Jellyfin.
 
-### À la main
+### Manually
 
-Téléchargez le zip de la dernière [release](https://github.com/abarthau/jellyfin-plugin-release-check/releases), placez `Jellyfin.Plugin.ReleaseCheck.dll` dans un dossier `plugins/ReleaseCheck` de la configuration de Jellyfin, puis redémarrez.
+Download the zip of the latest [release](https://github.com/abarthau/jellyfin-plugin-release-check/releases), put `Jellyfin.Plugin.ReleaseCheck.dll` in a `plugins/ReleaseCheck` folder of your Jellyfin configuration, then restart.
 
-Jellyfin **12.4** ou plus récent est nécessaire.
+Jellyfin **12.4** or later is required.
 
-## Utilisation
+## Usage
 
-<p align="center"><img src="docs/images/dashboard-banner.svg" alt="Bandeau « Jellyfin 12.5.0 est disponible » sur le tableau de bord" width="760"></p>
+<p align="center"><img src="docs/images/dashboard-banner-en.svg" alt="“Jellyfin 12.5.0 is available” banner on the dashboard" width="760"></p>
 
-<p align="center"><img src="docs/images/plugin-page.svg" alt="Page du plugin : état, dernier changelog traduit, configuration" width="760"></p>
+<p align="center"><img src="docs/images/plugin-page-en.svg" alt="Plugin page: status, latest translated changelog, settings" width="760"></p>
 
-- **Bandeau** : sur la page d'accueil du tableau de bord, quand une mise à jour existe. *Voir les nouveautés* ouvre la fenêtre des notes de version ; *Masquer* le cache jusqu'à la version suivante.
-- **Page du plugin** (menu du tableau de bord → *Release Check*) : état de la vérification et bouton *Vérifier maintenant*, puis le dernier changelog traduit, puis la configuration dans un panneau repliable (onglets Vérification, Affichage, Traduction, Notifications).
-- **Notifications** : chaque administrateur reçoit une fois par version un message dans ses sessions Jellyfin ouvertes, ou à sa prochaine connexion. En option, la nouvelle version est aussi envoyée à ntfy, Discord, Telegram ou un webhook JSON (Home Assistant, n8n, Apprise…). Un bouton envoie une notification de test.
-- **Tâche planifiée** *Rechercher une nouvelle version de Jellyfin* : au démarrage puis toutes les 6 heures (modifiable dans les tâches planifiées).
+- **Banner**: on the dashboard home page, when an update exists. *See what's new* opens the release notes window; *Hide* hides the banner until the next release.
+- **Plugin page** (dashboard menu → *Release Check*): check status and a *Check now* button, then the latest translated changelog, then the settings in a collapsible panel (Check, Display, Translation and Notifications tabs). Like the banner, it follows your interface language.
+- **Notifications**: each administrator gets a message once per release in their open Jellyfin sessions, or at their next sign-in. Optionally, the new release is also sent to ntfy, Discord, Telegram or a JSON webhook (Home Assistant, n8n, Apprise…). A button sends a test notification.
+- **Scheduled task** *Check for a new Jellyfin release*: at startup, then every 6 hours (configurable in Scheduled Tasks).
 
-### Affichage du bandeau
+### Banner display
 
-Au démarrage, le plugin ajoute une balise `<script>` à la page `index.html` de l'interface web. Elle est remise automatiquement après une mise à jour de Jellyfin.
+At startup, the plugin adds a `<script>` tag to the web client's `index.html`. It is added back automatically after a Jellyfin update.
 
-Si ce fichier n'est pas modifiable (certaines images Docker, paquets en lecture seule), installez le plugin [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) : Release Check l'utilise automatiquement et modifie alors la page à la volée, sans toucher au disque. La page du plugin, le journal d'activité et la tâche planifiée fonctionnent dans tous les cas.
+If that file is read-only (official Docker image, read-only packages), install the [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) plugin: Release Check uses it automatically and patches the page on the fly, without touching the disk. The plugin page, the activity log and the scheduled task work in every case.
 
-## Traduction
+## Translation
 
-<p align="center"><img src="docs/images/translation.svg" alt="Notes de version en anglais traduites en français, mise en forme préservée" width="760"></p>
+<p align="center"><img src="docs/images/translation-en.svg" alt="English release notes translated into German, formatting preserved" width="760"></p>
 
-| Service | Clé | Remarques |
+| Service | Key | Notes |
 |---|---|---|
-| **Google Traduction** (par défaut) | aucune | Service gratuit non officiel, peut être limité ou bloqué par Google. |
-| **LibreTranslate** | selon le serveur | Libre et auto-hébergeable ; le serveur public `libretranslate.com` demande une clé. |
-| **DeepL** | obligatoire | Les clés gratuites (`…:fx`) sont reconnues automatiquement. |
-| Aucune | — | Notes affichées en anglais. |
+| **Google Translate** (default) | none | Free, unofficial service; Google may throttle or block it. |
+| **LibreTranslate** | depends on the server | Free software and self-hostable; the public `libretranslate.com` server requires a key. |
+| **DeepL** | required | Free keys (`…:fx`) are detected automatically. |
+| None | — | Notes are shown in English. |
 
-La langue utilisée est, dans l'ordre : celle imposée dans les réglages, celle de l'interface de l'utilisateur, celle du serveur. Les traductions sont gardées en mémoire jusqu'au redémarrage (ou jusqu'à *Vérifier maintenant*).
+The language is chosen in this order: the one forced in the settings, the user's interface language, the server language. Translations are kept in memory until the server restarts (or until *Check now*).
 
-Le Markdown est traduit ligne par ligne : titres, listes, blocs de code, liens, `@auteurs`, numéros `#1234` et numéros de version ne sont pas modifiés.
+Markdown is translated line by line: headings, lists, code blocks, links, `@authors`, `#1234` numbers and version numbers are left untouched.
 
-## Développement
+## Development
 
-Prérequis : SDK .NET 10.
+Requirements: .NET 10 SDK.
 
 ```powershell
 dotnet run --project tests
 ```
 
 ```powershell
-dotnet run --project tests -- --live fr
+dotnet run --project tests -- --live de
 ```
 
-La seconde commande télécharge les dernières notes de version de Jellyfin et les traduit avec Google, pour juger du résultat réel.
+The second command downloads the latest Jellyfin release notes and translates them with Google, to check the real result.
 
 ```powershell
 dotnet build Jellyfin.Plugin.ReleaseCheck -c Release
 ```
 
-### Publier une version
+### Publishing a release
 
-Sur GitHub : **Actions → Publier une version → Run workflow**, avec le numéro (ex. `1.0.0`) et les nouveautés. Le workflow compile, crée la release avec le zip et met à jour `manifest.json`.
+On GitHub: **Actions → Publier une version → Run workflow**, with the version number (e.g. `1.2.0`) and the changelog. The workflow builds the plugin, creates the release with the zip and updates `manifest.json`.
 
-Pour suivre une nouvelle version de Jellyfin, mettez à jour les paquets `Jellyfin.Controller` / `Jellyfin.Model` du `.csproj` et `TARGET_ABI` dans `.github/workflows/release.yml`.
+To follow a new Jellyfin version, update the `Jellyfin.Controller` / `Jellyfin.Model` packages in the `.csproj` and `TARGET_ABI` in `.github/workflows/release.yml`.
 
 ### API
 
-Toutes les routes, sauf le script, sont réservées aux administrateurs.
+All routes except the script require an administrator.
 
-| Route | Rôle |
+| Route | Purpose |
 |---|---|
-| `GET /ReleaseCheck/Status` | Version installée, versions plus récentes, date de vérification |
-| `POST /ReleaseCheck/Check` | Interroge GitHub immédiatement |
-| `GET /ReleaseCheck/Changelog?tag=v12.5.0&lang=fr` | Notes d'une version, originales et traduites |
-| `POST /ReleaseCheck/TestNotification` | Envoie une notification de test (sessions de l'appelant et service externe) ; renvoie les erreurs |
-| `GET /ReleaseCheck/ClientScript` | Script du bandeau (public) |
+| `GET /ReleaseCheck/Status` | Installed version, newer releases, latest release, last check date |
+| `POST /ReleaseCheck/Check` | Queries GitHub right away |
+| `GET /ReleaseCheck/Changelog?tag=v12.5.0&lang=de` | Release notes, original and translated |
+| `POST /ReleaseCheck/TestNotification` | Sends a test notification (caller's sessions and external service); returns the errors |
+| `GET /ReleaseCheck/ClientScript` | Banner script (public) |
 
-## Licence
+## License
 
 [GPL-3.0](LICENSE)
