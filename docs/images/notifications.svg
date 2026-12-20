@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-label="Message « Jellyfin 12.5.0 est disponible » dans Jellyfin et notification ntfy sur un téléphone">
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="900" height="400" rx="14" fill="#0b1620"/>
+
+    <!-- Navigateur : message dans la session Jellyfin -->
+    <g transform="translate(24,24)">
+      <rect width="560" height="352" rx="12" fill="#101010"/>
+      <path d="M0 12 a12 12 0 0 1 12 -12 h536 a12 12 0 0 1 12 12 v22 h-560 z" fill="#202020"/>
+      <circle cx="20" cy="17" r="5" fill="#ff5f57"/><circle cx="38" cy="17" r="5" fill="#febc2e"/><circle cx="56" cy="17" r="5" fill="#28c840"/>
+      <rect x="150" y="7" width="260" height="20" rx="10" fill="#101010"/>
+      <text x="280" y="21" text-anchor="middle" font-size="11" fill="#8c8c8c">jellyfin.local/web/#/home</text>
+
+      <!-- Accueil estompé -->
+      <g opacity=".35">
+        <text x="24" y="66" font-size="16" font-weight="700" fill="#ffffff">Reprendre</text>
+        <rect x="24" y="80" width="150" height="86" rx="6" fill="#3a4a5a"/>
+        <rect x="186" y="80" width="150" height="86" rx="6" fill="#4a3a5a"/>
+        <rect x="348" y="80" width="150" height="86" rx="6" fill="#3a5a4a"/>
+        <text x="24" y="200" font-size="16" font-weight="700" fill="#ffffff">Films</text>
+        <rect x="24" y="214" width="96" height="120" rx="6" fill="#5a4a3a"/>
+        <rect x="130" y="214" width="96" height="120" rx="6" fill="#3a4a5a"/>
+        <rect x="236" y="214" width="96" height="120" rx="6" fill="#4a5a3a"/>
+        <rect x="342" y="214" width="96" height="120" rx="6" fill="#5a3a4a"/>
+        <rect x="448" y="214" width="96" height="120" rx="6" fill="#3a5a5a"/>
+      </g>
+      <rect y="34" width="560" height="318" fill="#000" fill-opacity=".45"/>
+
+      <!-- Boîte de dialogue -->
+      <g transform="translate(70,104)">
+        <rect width="420" height="160" rx="8" fill="#202020" stroke="#333" />
+        <text x="24" y="40" font-size="18" font-weight="700" fill="#ffffff">Jellyfin 12.5.0 est disponible</text>
+        <text font-size="13.5" fill="#cfcfcf">
+          <tspan x="24" y="72">Jellyfin 12.5.0 est disponible (version installée :</tspan>
+          <tspan x="24" y="92">12.4.0). Les nouveautés sont dans Tableau de bord</tspan>
+          <tspan x="24" y="112">→ Release Check.</tspan>
+        </text>
+        <rect x="336" y="122" width="64" height="26" rx="4" fill="#00a4dc"/>
+        <text x="368" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">OK</text>
+      </g>
+    </g>
+
+    <!-- Téléphone : notification ntfy -->
+    <g transform="translate(624,16)">
+      <rect width="252" height="368" rx="30" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="2"/>
+      <rect x="10" y="10" width="232" height="348" rx="22" fill="#24323f"/>
+      <rect x="96" y="18" width="60" height="16" rx="8" fill="#1c1c1e"/>
+      <text x="126" y="76" text-anchor="middle" font-size="40" font-weight="300" fill="#ffffff">10:42</text>
+      <text x="126" y="98" text-anchor="middle" font-size="11" fill="#c9d4de">samedi 20 décembre</text>
+
+      <g transform="translate(20,118)">
+        <rect width="212" height="196" rx="14" fill="#ffffff" fill-opacity=".92"/>
+        <rect x="12" y="12" width="20" height="20" rx="5" fill="#338574"/>
+        <path d="M17 19 h10 v7 h-6 l-4 3 z" fill="#ffffff"/>
+        <text x="40" y="27" font-size="11" fill="#555">ntfy · jellyfin-a7f3k9</text>
+        <text x="196" y="27" text-anchor="end" font-size="10" fill="#888">maint.</text>
+        <text x="12" y="54" font-size="13" font-weight="700" fill="#111">Jellyfin 12.5.0 est disponible</text>
+        <text font-size="10.5" fill="#333">
+          <tspan x="12" y="74">Version installée : 12.4.0. Les</tspan>
+          <tspan x="12" y="88">nouveautés sont dans Release Check.</tspan>
+          <tspan x="12" y="110" font-weight="700">Nouveautés</tspan>
+          <tspan x="12" y="126">🚀 Serveur Jellyfin 12.5</tspan>
+          <tspan x="12" y="142">• Lecture plus rapide des grandes</tspan>
+          <tspan x="12" y="156">   bibliothèques</tspan>
+          <tspan x="12" y="172">• Nouveaux sous-titres pour la TV</tspan>
+          <tspan x="12" y="188" fill="#0a7bbd">github.com/jellyfin/jellyfin/…</tspan>
+        </text>
+      </g>
+      <rect x="86" y="340" width="80" height="4" rx="2" fill="#ffffff" fill-opacity=".6"/>
+    </g>
+
+    <!-- Lien entre les deux -->
+    <path d="M588 200 C 600 200, 606 200, 640 200" fill="none" stroke="#00a4dc" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="606" cy="200" r="13" fill="#00a4dc"/>
+    <path d="M601 205 v-6 a5 5 0 0 1 10 0 v6 l2 2 h-14 z M604 209 a2 2 0 0 0 4 0" fill="#ffffff"/>
+  </g>
+</svg>
