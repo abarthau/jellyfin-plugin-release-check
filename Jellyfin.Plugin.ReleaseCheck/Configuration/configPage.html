@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Release Check</title>
+</head>
+<body>
+<div id="ReleaseCheckPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-select,emby-button,emby-checkbox">
+    <style>
+        #ReleaseCheckPage .rc-card { background: rgba(128, 128, 128, .13); border-radius: .4em; padding: 1em 1.2em; margin: 0 0 1.5em; }
+        #ReleaseCheckPage .rc-status { display: flex; align-items: center; gap: 1em; flex-wrap: wrap; }
+        #ReleaseCheckPage .rc-status .material-icons { font-size: 2.4em; }
+        #ReleaseCheckPage .rc-status-text { flex: 1; min-width: 14em; }
+        #ReleaseCheckPage .rc-status-text b { display: block; font-size: 1.2em; }
+        #ReleaseCheckPage .rc-muted { opacity: .7; }
+        #ReleaseCheckPage .rc-ok { color: #4caf50; }
+        #ReleaseCheckPage .rc-new { color: #00a4dc; }
+        #ReleaseCheckPage .rc-err { color: #ff8a80; }
+        #ReleaseCheckPage .rc-field { display: block; margin: 0 0 1.2em; }
+        #ReleaseCheckPage .rc-field > span { display: block; margin-bottom: .3em; opacity: .85; }
+        #ReleaseCheckPage .rc-field input, #ReleaseCheckPage .rc-field select { width: 100%; box-sizing: border-box; margin: 0; }
+        #ReleaseCheckPage select { padding: .5em; appearance: auto; }
+        #ReleaseCheckPage .rc-check { display: flex; align-items: center; gap: .5em; margin: .5em 0; cursor: pointer; }
+        #ReleaseCheckPage .rc-check input { width: 1.15em; height: 1.15em; margin: 0; accent-color: #00a4dc; }
+        #ReleaseCheckPage .rc-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1em; }
+        #ReleaseCheckPage .rc-actions button { margin: 0; }
+        #ReleaseCheckPage .rc-provider { display: none; }
+        #ReleaseCheckPage .fieldDescription { margin: -.8em 0 1.2em; }
+    </style>
+    <div data-role="content">
+        <div class="content-primary">
+            <h1>Release Check</h1>
+
+            <div class="rc-card">
+                <div class="rc-status">
+                    <span class="material-icons rc-muted" id="rcIcon" aria-hidden="true">hourglass_empty</span>
+                    <div class="rc-status-text">
+                        <b id="rcTitle">Vérification…</b>
+                        <span class="rc-muted" id="rcDetail"></span>
+                    </div>
+                    <button type="button" id="rcCheck" class="raised emby-button"><span>Vérifier maintenant</span></button>
+                    <button type="button" id="rcOpen" class="raised button-submit emby-button"><span>Voir les nouveautés</span></button>
+                </div>
+            </div>
+
+            <form id="ReleaseCheckForm" novalidate>
+                <h2>Vérification</h2>
+                <label class="rc-field">
+                    <span>Dépôt GitHub surveillé</span>
+                    <input type="text" id="rcRepository" placeholder="jellyfin/jellyfin" />
+                </label>
+                <label class="rc-check"><input type="checkbox" id="rcPrereleases" /><span>Signaler aussi les versions de test (beta, rc)</span></label>
+                <label class="rc-field" style="margin-top:1em">
+                    <span>Jeton GitHub (facultatif)</span>
+                    <input type="password" id="rcToken" autocomplete="off" />
+                </label>
+                <div class="fieldDescription">Sans jeton, GitHub limite à 60 requêtes par heure, ce qui suffit largement. La fréquence de vérification se règle dans les tâches planifiées.</div>
+
+                <h2>Affichage</h2>
+                <label class="rc-check"><input type="checkbox" id="rcBanner" /><span>Afficher un bandeau sur le tableau de bord quand une mise à jour est disponible</span></label>
+                <label class="rc-check"><input type="checkbox" id="rcActivity" /><span>Ajouter une entrée au journal d'activité à chaque nouvelle version</span></label>
+                <div class="fieldDescription" style="margin-top:.3em">Le bandeau est ajouté à l'interface web au démarrage du serveur. Si le dossier de l'interface n'est pas modifiable (certaines installations Docker), installez le plugin « File Transformation ».</div>
+
+                <h2>Traduction des nouveautés</h2>
+                <label class="rc-field">
+                    <span>Service de traduction</span>
+                    <select id="rcProvider">
+                        <option value="Google">Google Traduction (gratuit, sans clé)</option>
+                        <option value="LibreTranslate">LibreTranslate</option>
+                        <option value="DeepL">DeepL</option>
+                        <option value="None">Aucune traduction (anglais)</option>
+                    </select>
+                </label>
+                <div class="fieldDescription">Le texte des notes de version est envoyé au service choisi.</div>
+
+                <div class="rc-provider" data-provider="LibreTranslate">
+                    <label class="rc-field">
+                        <span>Adresse du serveur LibreTranslate</span>
+                        <input type="url" id="rcLibreUrl" placeholder="https://libretranslate.com" />
+                    </label>
+                    <label class="rc-field">
+                        <span>Clé d'API LibreTranslate (facultative selon le serveur)</span>
+                        <input type="password" id="rcLibreKey" autocomplete="off" />
+                    </label>
+                </div>
+                <div class="rc-provider" data-provider="DeepL">
+                    <label class="rc-field">
+                        <span>Clé d'API DeepL</span>
+                        <input type="password" id="rcDeepLKey" autocomplete="off" />
+                    </label>
+                    <div class="fieldDescription">Les clés gratuites (terminées par « :fx ») sont reconnues automatiquement.</div>
+                </div>
+
+                <label class="rc-field">
+                    <span>Langue de traduction</span>
+                    <select id="rcLanguage"></select>
+                </label>
+                <div class="fieldDescription">Par défaut, chaque administrateur lit les nouveautés dans la langue de son interface Jellyfin.</div>
+
+                <div class="rc-actions">
+                    <button type="submit" class="raised button-submit emby-button"><span>Enregistrer</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function () {
+            var pluginId = '514746b0-a95a-4aee-90cb-8c56ad432a31';
+            var page = document.querySelector('#ReleaseCheckPage');
+            var form = page.querySelector('#ReleaseCheckForm');
+            var provider = page.querySelector('#rcProvider');
+
+            function $(id) {
+                return page.querySelector('#' + id);
+            }
+
+            function showError(err) {
+                Dashboard.hideLoadingMsg();
+                Dashboard.alert(typeof err === 'string' ? err : 'Une erreur est survenue. Consultez les journaux du serveur.');
+            }
+
+            // Le script du bandeau fournit la fenêtre des nouveautés ; il est chargé ici s'il ne l'est pas déjà.
+            function client() {
+                if (window.ReleaseCheck) {
+                    return Promise.resolve(window.ReleaseCheck);
+                }
+                return new Promise(function (resolve, reject) {
+                    var script = document.createElement('script');
+                    script.src = ApiClient.getUrl('ReleaseCheck/ClientScript');
+                    script.onload = function () { resolve(window.ReleaseCheck); };
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+            }
+
+            function showStatus(status) {
+                var icon = $('rcIcon');
+                var title = $('rcTitle');
+                var detail = $('rcDetail');
+                var checked = status.LastChecked ? new Date(status.LastChecked).toLocaleString() : 'jamais';
+                icon.className = 'material-icons';
+                if (status.Error && !status.UpdateAvailable) {
+                    icon.textContent = 'error_outline';
+                    icon.classList.add('rc-err');
+                    title.textContent = 'Vérification impossible';
+                    detail.textContent = status.Error + ' · version installée : ' + status.CurrentVersion;
+                } else if (status.UpdateAvailable) {
+                    icon.textContent = 'system_update';
+                    icon.classList.add('rc-new');
+                    var count = status.NewReleases.length;
+                    title.textContent = 'Jellyfin ' + status.LatestVersion + ' est disponible';
+                    detail.textContent = 'Version installée : ' + status.CurrentVersion
+                        + (count > 1 ? ' · ' + count + ' versions plus récentes' : '')
+                        + ' · dernière vérification : ' + checked;
+                } else {
+                    icon.textContent = 'check_circle';
+                    icon.classList.add('rc-ok');
+                    title.textContent = 'Jellyfin est à jour';
+                    detail.textContent = 'Version installée : ' + status.CurrentVersion + ' · dernière vérification : ' + checked;
+                }
+                $('rcOpen').style.display = status.UpdateAvailable ? '' : 'none';
+            }
+
+            function refreshStatus(force) {
+                return client().then(function (rc) {
+                    return force ? rc.checkNow() : rc.getStatus(true);
+                }).then(showStatus);
+            }
+
+            function updateProviderFields() {
+                page.querySelectorAll('.rc-provider').forEach(function (el) {
+                    el.style.display = el.getAttribute('data-provider') === provider.value ? 'block' : 'none';
+                });
+            }
+
+            function fillLanguages(cultures, selected) {
+                var select = $('rcLanguage');
+                var options = ['<option value="">Langue de l\'interface de chaque utilisateur</option>'];
+                cultures.slice().sort(function (a, b) {
+                    return a.DisplayName.localeCompare(b.DisplayName);
+                }).forEach(function (c) {
+                    var code = c.TwoLetterISOLanguageName;
+                    if (code) {
+                        options.push('<option value="' + code + '">' + c.DisplayName + ' (' + code + ')</option>');
+                    }
+                });
+                select.innerHTML = options.join('');
+                select.value = selected || '';
+                if (selected && select.value !== selected) {
+                    select.insertAdjacentHTML('beforeend', '<option value="' + selected + '">' + selected + '</option>');
+                    select.value = selected;
+                }
+            }
+
+            provider.addEventListener('change', updateProviderFields);
+
+            $('rcCheck').addEventListener('click', function () {
+                Dashboard.showLoadingMsg();
+                refreshStatus(true).then(Dashboard.hideLoadingMsg, showError);
+            });
+
+            $('rcOpen').addEventListener('click', function () {
+                client().then(function (rc) { rc.open(); }, showError);
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    config.Repository = $('rcRepository').value.trim() || 'jellyfin/jellyfin';
+                    config.IncludePrereleases = $('rcPrereleases').checked;
+                    config.GitHubToken = $('rcToken').value.trim();
+                    config.ShowDashboardBanner = $('rcBanner').checked;
+                    config.AddActivityLogEntry = $('rcActivity').checked;
+                    config.TranslationProvider = provider.value;
+                    config.LibreTranslateUrl = $('rcLibreUrl').value.trim();
+                    config.LibreTranslateApiKey = $('rcLibreKey').value.trim();
+                    config.DeepLApiKey = $('rcDeepLKey').value.trim();
+                    config.TargetLanguage = $('rcLanguage').value;
+                    return ApiClient.updatePluginConfiguration(pluginId, config);
+                }).then(function (result) {
+                    Dashboard.processPluginConfigurationUpdateResult(result);
+                    return refreshStatus(true);
+                }).catch(showError);
+            });
+
+            Dashboard.showLoadingMsg();
+            Promise.all([ApiClient.getPluginConfiguration(pluginId), ApiClient.getCultures()]).then(function (results) {
+                var config = results[0];
+                $('rcRepository').value = config.Repository || '';
+                $('rcPrereleases').checked = !!config.IncludePrereleases;
+                $('rcToken').value = config.GitHubToken || '';
+                $('rcBanner').checked = config.ShowDashboardBanner !== false;
+                $('rcActivity').checked = config.AddActivityLogEntry !== false;
+                provider.value = config.TranslationProvider || 'Google';
+                $('rcLibreUrl').value = config.LibreTranslateUrl || '';
+                $('rcLibreKey').value = config.LibreTranslateApiKey || '';
+                $('rcDeepLKey').value = config.DeepLApiKey || '';
+                fillLanguages(results[1] || [], config.TargetLanguage);
+                updateProviderFields();
+                Dashboard.hideLoadingMsg();
+                return refreshStatus(false);
+            }).catch(showError);
+        })();
+    </script>
+</div>
+</body>
+</html>
