@@ -49,23 +49,25 @@
         <div class="content-primary">
             <h1>Release Check</h1>
 
+            <!-- Les textes portant data-i18n sont remplacés par leur traduction dans la langue de l'utilisateur. -->
+
             <!-- État de la vérification -->
             <div class="rc-card">
                 <div class="rc-status">
                     <span class="material-icons rc-muted" id="rcIcon" aria-hidden="true">hourglass_empty</span>
                     <div class="rc-status-text">
-                        <b id="rcTitle">Vérification…</b>
+                        <b id="rcTitle" data-i18n="checking">Vérification…</b>
                         <span class="rc-muted" id="rcDetail"></span>
                     </div>
-                    <button type="button" id="rcCheck" class="raised emby-button"><span>Vérifier maintenant</span></button>
-                    <button type="button" id="rcOpen" class="raised button-submit emby-button" style="display:none"><span>Toutes les nouveautés</span></button>
+                    <button type="button" id="rcCheck" class="raised emby-button"><span data-i18n="checkNow">Vérifier maintenant</span></button>
+                    <button type="button" id="rcOpen" class="raised button-submit emby-button" style="display:none"><span data-i18n="allNews">Toutes les nouveautés</span></button>
                 </div>
             </div>
 
             <!-- Dernier changelog -->
             <div class="rc-card" id="rcChangelogCard" style="display:none">
                 <div class="rc-card-head">
-                    <h2 id="rcChangelogTitle">Dernières nouveautés</h2>
+                    <h2 id="rcChangelogTitle"></h2>
                     <span class="rc-badge" id="rcChangelogBadge"></span>
                     <span class="rc-muted" id="rcChangelogDate"></span>
                 </div>
@@ -76,75 +78,75 @@
             <details class="rc-card" id="rcConfigCard">
                 <summary>
                     <span class="material-icons" aria-hidden="true">settings</span>
-                    <span>Configuration du plugin</span>
+                    <span data-i18n="configTitle">Configuration du plugin</span>
                     <span class="material-icons rc-chevron" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="rc-config">
                     <div class="rc-tabs" role="tablist">
-                        <button type="button" class="rc-tab active" data-tab="check" role="tab"><span class="material-icons" aria-hidden="true">update</span>Vérification</button>
-                        <button type="button" class="rc-tab" data-tab="display" role="tab"><span class="material-icons" aria-hidden="true">dashboard</span>Affichage</button>
-                        <button type="button" class="rc-tab" data-tab="translation" role="tab"><span class="material-icons" aria-hidden="true">translate</span>Traduction</button>
+                        <button type="button" class="rc-tab active" data-tab="check" role="tab"><span class="material-icons" aria-hidden="true">update</span><span data-i18n="tabCheck">Vérification</span></button>
+                        <button type="button" class="rc-tab" data-tab="display" role="tab"><span class="material-icons" aria-hidden="true">dashboard</span><span data-i18n="tabDisplay">Affichage</span></button>
+                        <button type="button" class="rc-tab" data-tab="translation" role="tab"><span class="material-icons" aria-hidden="true">translate</span><span data-i18n="tabTranslation">Traduction</span></button>
                     </div>
 
                     <form id="ReleaseCheckForm" novalidate>
                         <div class="rc-panel active" data-panel="check" role="tabpanel">
                             <label class="rc-field">
-                                <span>Dépôt GitHub surveillé</span>
+                                <span data-i18n="repo">Dépôt GitHub surveillé</span>
                                 <input type="text" id="rcRepository" placeholder="jellyfin/jellyfin" />
                             </label>
-                            <label class="rc-check"><input type="checkbox" id="rcPrereleases" /><span>Signaler aussi les versions de test (beta, rc)</span></label>
+                            <label class="rc-check"><input type="checkbox" id="rcPrereleases" /><span data-i18n="prerelease">Signaler aussi les versions de test (beta, rc)</span></label>
                             <label class="rc-field" style="margin-top:1em">
-                                <span>Jeton GitHub (facultatif)</span>
+                                <span data-i18n="token">Jeton GitHub (facultatif)</span>
                                 <input type="password" id="rcToken" autocomplete="off" />
                             </label>
-                            <div class="fieldDescription">Sans jeton, GitHub limite à 60 requêtes par heure, ce qui suffit largement. La fréquence de vérification se règle dans les tâches planifiées.</div>
+                            <div class="fieldDescription" data-i18n="tokenHelp">Sans jeton, GitHub limite à 60 requêtes par heure, ce qui suffit largement. La fréquence de vérification se règle dans les tâches planifiées.</div>
                         </div>
 
                         <div class="rc-panel" data-panel="display" role="tabpanel">
-                            <label class="rc-check"><input type="checkbox" id="rcBanner" /><span>Afficher un bandeau sur le tableau de bord quand une mise à jour est disponible</span></label>
-                            <label class="rc-check"><input type="checkbox" id="rcActivity" /><span>Ajouter une entrée au journal d'activité à chaque nouvelle version</span></label>
-                            <div class="fieldDescription" style="margin-top:.6em">Le bandeau est ajouté à l'interface web au démarrage du serveur. Si le dossier de l'interface n'est pas modifiable (installations Docker notamment), installez le plugin « File Transformation ». Cette page affiche l'état et les nouveautés dans tous les cas.</div>
+                            <label class="rc-check"><input type="checkbox" id="rcBanner" /><span data-i18n="banner">Afficher un bandeau sur le tableau de bord quand une mise à jour est disponible</span></label>
+                            <label class="rc-check"><input type="checkbox" id="rcActivity" /><span data-i18n="activity">Ajouter une entrée au journal d'activité à chaque nouvelle version</span></label>
+                            <div class="fieldDescription" style="margin-top:.6em" data-i18n="displayHelp">Le bandeau est ajouté à l'interface web au démarrage du serveur. Si le dossier de l'interface n'est pas modifiable (installations Docker notamment), installez le plugin « File Transformation ». Cette page affiche l'état et les nouveautés dans tous les cas.</div>
                         </div>
 
                         <div class="rc-panel" data-panel="translation" role="tabpanel">
                             <label class="rc-field">
-                                <span>Service de traduction</span>
+                                <span data-i18n="provider">Service de traduction</span>
                                 <select id="rcProvider">
-                                    <option value="Google">Google Traduction (gratuit, sans clé)</option>
+                                    <option value="Google" data-i18n="providerGoogle">Google Traduction (gratuit, sans clé)</option>
                                     <option value="LibreTranslate">LibreTranslate</option>
                                     <option value="DeepL">DeepL</option>
-                                    <option value="None">Aucune traduction (anglais)</option>
+                                    <option value="None" data-i18n="providerNone">Aucune traduction (anglais)</option>
                                 </select>
                             </label>
-                            <div class="fieldDescription">Le texte des notes de version est envoyé au service choisi.</div>
+                            <div class="fieldDescription" data-i18n="providerHelp">Le texte des notes de version est envoyé au service choisi.</div>
 
                             <div class="rc-provider" data-provider="LibreTranslate">
                                 <label class="rc-field">
-                                    <span>Adresse du serveur LibreTranslate</span>
+                                    <span data-i18n="libreUrl">Adresse du serveur LibreTranslate</span>
                                     <input type="url" id="rcLibreUrl" placeholder="https://libretranslate.com" />
                                 </label>
                                 <label class="rc-field">
-                                    <span>Clé d'API LibreTranslate (facultative selon le serveur)</span>
+                                    <span data-i18n="libreKey">Clé d'API LibreTranslate (facultative selon le serveur)</span>
                                     <input type="password" id="rcLibreKey" autocomplete="off" />
                                 </label>
                             </div>
                             <div class="rc-provider" data-provider="DeepL">
                                 <label class="rc-field">
-                                    <span>Clé d'API DeepL</span>
+                                    <span data-i18n="deeplKey">Clé d'API DeepL</span>
                                     <input type="password" id="rcDeepLKey" autocomplete="off" />
                                 </label>
-                                <div class="fieldDescription">Les clés gratuites (terminées par « :fx ») sont reconnues automatiquement.</div>
+                                <div class="fieldDescription" data-i18n="deeplHelp">Les clés gratuites (terminées par « :fx ») sont reconnues automatiquement.</div>
                             </div>
 
                             <label class="rc-field">
-                                <span>Langue de traduction</span>
+                                <span data-i18n="language">Langue de traduction</span>
                                 <select id="rcLanguage"></select>
                             </label>
-                            <div class="fieldDescription">Par défaut, chaque administrateur lit les nouveautés dans la langue de son interface Jellyfin.</div>
+                            <div class="fieldDescription" data-i18n="languageHelp">Par défaut, chaque administrateur lit les nouveautés dans la langue de son interface Jellyfin.</div>
                         </div>
 
                         <div class="rc-actions">
-                            <button type="submit" class="raised button-submit emby-button"><span>Enregistrer</span></button>
+                            <button type="submit" class="raised button-submit emby-button"><span data-i18n="save">Enregistrer</span></button>
                         </div>
                     </form>
                 </div>
@@ -159,16 +161,161 @@
             var provider = page.querySelector('#rcProvider');
             var shownTag = null;
 
+            // ---- Traductions de la page ------------------------------------
+            // Chaque langue donne les textes dans l'ordre de KEYS.
+            var KEYS = [
+                'checking', 'checkNow', 'allNews', 'latestTitle', 'configTitle', 'tabCheck', 'tabDisplay', 'tabTranslation',
+                'repo', 'prerelease', 'token', 'tokenHelp', 'banner', 'activity', 'displayHelp',
+                'provider', 'providerGoogle', 'providerNone', 'providerHelp', 'libreUrl', 'libreKey', 'deeplKey', 'deeplHelp',
+                'language', 'languageDefault', 'languageHelp', 'save',
+                'statusFailed', 'statusAvailable', 'statusUpToDate', 'installed', 'lastChecked', 'never', 'newerCount',
+                'badgeNew', 'badgeInstalled', 'badgePre', 'error'
+            ];
+            var TEXTS = {
+                fr: [
+                    'Vérification…', 'Vérifier maintenant', 'Toutes les nouveautés', 'Nouveautés de Jellyfin {0}', 'Configuration du plugin', 'Vérification', 'Affichage', 'Traduction',
+                    'Dépôt GitHub surveillé', 'Signaler aussi les versions de test (beta, rc)', 'Jeton GitHub (facultatif)',
+                    'Sans jeton, GitHub limite à 60 requêtes par heure, ce qui suffit largement. La fréquence de vérification se règle dans les tâches planifiées.',
+                    'Afficher un bandeau sur le tableau de bord quand une mise à jour est disponible',
+                    'Ajouter une entrée au journal d\'activité à chaque nouvelle version',
+                    'Le bandeau est ajouté à l\'interface web au démarrage du serveur. Si le dossier de l\'interface n\'est pas modifiable (installations Docker notamment), installez le plugin « File Transformation ». Cette page affiche l\'état et les nouveautés dans tous les cas.',
+                    'Service de traduction', 'Google Traduction (gratuit, sans clé)', 'Aucune traduction (anglais)', 'Le texte des notes de version est envoyé au service choisi.',
+                    'Adresse du serveur LibreTranslate', 'Clé d\'API LibreTranslate (facultative selon le serveur)', 'Clé d\'API DeepL',
+                    'Les clés gratuites (terminées par « :fx ») sont reconnues automatiquement.',
+                    'Langue de traduction', 'Langue de l\'interface de chaque utilisateur',
+                    'Par défaut, chaque administrateur lit les nouveautés dans la langue de son interface Jellyfin.', 'Enregistrer',
+                    'Vérification impossible', 'Jellyfin {0} est disponible', 'Jellyfin est à jour', 'Version installée : {0}', 'dernière vérification : {0}', 'jamais', '{0} versions plus récentes',
+                    'Nouvelle version', 'Version installée', 'version de test', 'Une erreur est survenue. Consultez les journaux du serveur.'
+                ],
+                en: [
+                    'Checking…', 'Check now', 'All release notes', 'What\'s new in Jellyfin {0}', 'Plugin settings', 'Check', 'Display', 'Translation',
+                    'Watched GitHub repository', 'Also report test versions (beta, rc)', 'GitHub token (optional)',
+                    'Without a token, GitHub allows 60 requests per hour, which is plenty. The check frequency is set in Scheduled Tasks.',
+                    'Show a banner on the dashboard when an update is available',
+                    'Add an activity log entry for each new release',
+                    'The banner is added to the web client when the server starts. If the web client folder is read-only (Docker installs in particular), install the “File Transformation” plugin. This page shows the status and release notes in every case.',
+                    'Translation service', 'Google Translate (free, no key)', 'No translation (English)', 'The release notes text is sent to the chosen service.',
+                    'LibreTranslate server address', 'LibreTranslate API key (optional, depending on the server)', 'DeepL API key',
+                    'Free keys (ending in “:fx”) are detected automatically.',
+                    'Translation language', 'Each user\'s interface language',
+                    'By default, each administrator reads release notes in their Jellyfin interface language.', 'Save',
+                    'Check failed', 'Jellyfin {0} is available', 'Jellyfin is up to date', 'Installed version: {0}', 'last checked: {0}', 'never', '{0} newer versions',
+                    'New version', 'Installed version', 'test version', 'An error occurred. Check the server logs.'
+                ],
+                de: [
+                    'Wird geprüft…', 'Jetzt prüfen', 'Alle Neuigkeiten', 'Neuigkeiten in Jellyfin {0}', 'Plugin-Einstellungen', 'Prüfung', 'Anzeige', 'Übersetzung',
+                    'Überwachtes GitHub-Repository', 'Auch Testversionen melden (Beta, RC)', 'GitHub-Token (optional)',
+                    'Ohne Token erlaubt GitHub 60 Anfragen pro Stunde, was völlig ausreicht. Die Prüfhäufigkeit wird in den geplanten Aufgaben eingestellt.',
+                    'Banner im Dashboard anzeigen, wenn ein Update verfügbar ist',
+                    'Für jede neue Version einen Eintrag im Aktivitätsprotokoll hinzufügen',
+                    'Das Banner wird beim Serverstart in die Weboberfläche eingefügt. Ist der Ordner der Weboberfläche schreibgeschützt (insbesondere bei Docker), installieren Sie das Plugin „File Transformation“. Diese Seite zeigt Status und Neuigkeiten in jedem Fall an.',
+                    'Übersetzungsdienst', 'Google Übersetzer (kostenlos, ohne Schlüssel)', 'Keine Übersetzung (Englisch)', 'Der Text der Versionshinweise wird an den gewählten Dienst gesendet.',
+                    'Adresse des LibreTranslate-Servers', 'LibreTranslate-API-Schlüssel (je nach Server optional)', 'DeepL-API-Schlüssel',
+                    'Kostenlose Schlüssel (endend auf „:fx“) werden automatisch erkannt.',
+                    'Übersetzungssprache', 'Oberflächensprache jedes Benutzers',
+                    'Standardmäßig liest jeder Administrator die Neuigkeiten in der Sprache seiner Jellyfin-Oberfläche.', 'Speichern',
+                    'Prüfung fehlgeschlagen', 'Jellyfin {0} ist verfügbar', 'Jellyfin ist aktuell', 'Installierte Version: {0}', 'zuletzt geprüft: {0}', 'nie', '{0} neuere Versionen',
+                    'Neue Version', 'Installierte Version', 'Testversion', 'Ein Fehler ist aufgetreten. Bitte prüfen Sie die Serverprotokolle.'
+                ],
+                es: [
+                    'Comprobando…', 'Comprobar ahora', 'Todas las novedades', 'Novedades de Jellyfin {0}', 'Configuración del plugin', 'Comprobación', 'Visualización', 'Traducción',
+                    'Repositorio de GitHub vigilado', 'Avisar también de las versiones de prueba (beta, rc)', 'Token de GitHub (opcional)',
+                    'Sin token, GitHub permite 60 solicitudes por hora, más que suficiente. La frecuencia de comprobación se ajusta en las tareas programadas.',
+                    'Mostrar un banner en el panel cuando haya una actualización disponible',
+                    'Añadir una entrada al registro de actividad con cada nueva versión',
+                    'El banner se añade a la interfaz web al iniciar el servidor. Si la carpeta de la interfaz no se puede modificar (sobre todo en instalaciones Docker), instale el plugin «File Transformation». Esta página muestra el estado y las novedades en todos los casos.',
+                    'Servicio de traducción', 'Google Traductor (gratuito, sin clave)', 'Sin traducción (inglés)', 'El texto de las notas de versión se envía al servicio elegido.',
+                    'Dirección del servidor LibreTranslate', 'Clave de API de LibreTranslate (opcional según el servidor)', 'Clave de API de DeepL',
+                    'Las claves gratuitas (terminadas en «:fx») se reconocen automáticamente.',
+                    'Idioma de traducción', 'Idioma de la interfaz de cada usuario',
+                    'Por defecto, cada administrador lee las novedades en el idioma de su interfaz de Jellyfin.', 'Guardar',
+                    'No se pudo comprobar', 'Jellyfin {0} está disponible', 'Jellyfin está actualizado', 'Versión instalada: {0}', 'última comprobación: {0}', 'nunca', '{0} versiones más recientes',
+                    'Nueva versión', 'Versión instalada', 'versión de prueba', 'Se ha producido un error. Consulte los registros del servidor.'
+                ],
+                it: [
+                    'Verifica in corso…', 'Verifica ora', 'Tutte le novità', 'Novità di Jellyfin {0}', 'Configurazione del plugin', 'Verifica', 'Visualizzazione', 'Traduzione',
+                    'Repository GitHub monitorato', 'Segnala anche le versioni di prova (beta, rc)', 'Token GitHub (facoltativo)',
+                    'Senza token, GitHub consente 60 richieste all\'ora, più che sufficienti. La frequenza di verifica si imposta nelle attività pianificate.',
+                    'Mostra un banner nel pannello di controllo quando è disponibile un aggiornamento',
+                    'Aggiungi una voce al registro attività per ogni nuova versione',
+                    'Il banner viene aggiunto all\'interfaccia web all\'avvio del server. Se la cartella dell\'interfaccia non è modificabile (in particolare con Docker), installa il plugin «File Transformation». Questa pagina mostra lo stato e le novità in ogni caso.',
+                    'Servizio di traduzione', 'Google Traduttore (gratuito, senza chiave)', 'Nessuna traduzione (inglese)', 'Il testo delle note di rilascio viene inviato al servizio scelto.',
+                    'Indirizzo del server LibreTranslate', 'Chiave API LibreTranslate (facoltativa secondo il server)', 'Chiave API DeepL',
+                    'Le chiavi gratuite (che terminano con «:fx») vengono riconosciute automaticamente.',
+                    'Lingua di traduzione', 'Lingua dell\'interfaccia di ogni utente',
+                    'Per impostazione predefinita, ogni amministratore legge le novità nella lingua della propria interfaccia Jellyfin.', 'Salva',
+                    'Verifica non riuscita', 'Jellyfin {0} è disponibile', 'Jellyfin è aggiornato', 'Versione installata: {0}', 'ultima verifica: {0}', 'mai', '{0} versioni più recenti',
+                    'Nuova versione', 'Versione installata', 'versione di prova', 'Si è verificato un errore. Consulta i log del server.'
+                ],
+                pt: [
+                    'Verificando…', 'Verificar agora', 'Todas as novidades', 'Novidades do Jellyfin {0}', 'Configuração do plugin', 'Verificação', 'Exibição', 'Tradução',
+                    'Repositório do GitHub monitorado', 'Avisar também sobre versões de teste (beta, rc)', 'Token do GitHub (opcional)',
+                    'Sem token, o GitHub permite 60 solicitações por hora, o que é mais que suficiente. A frequência de verificação é definida nas tarefas agendadas.',
+                    'Exibir um banner no painel quando houver uma atualização disponível',
+                    'Adicionar uma entrada ao registro de atividades a cada nova versão',
+                    'O banner é adicionado à interface web na inicialização do servidor. Se a pasta da interface não puder ser modificada (principalmente em instalações Docker), instale o plugin “File Transformation”. Esta página mostra o status e as novidades em todos os casos.',
+                    'Serviço de tradução', 'Google Tradutor (gratuito, sem chave)', 'Sem tradução (inglês)', 'O texto das notas de versão é enviado ao serviço escolhido.',
+                    'Endereço do servidor LibreTranslate', 'Chave de API do LibreTranslate (opcional, conforme o servidor)', 'Chave de API do DeepL',
+                    'Chaves gratuitas (terminadas em “:fx”) são reconhecidas automaticamente.',
+                    'Idioma da tradução', 'Idioma da interface de cada usuário',
+                    'Por padrão, cada administrador lê as novidades no idioma da sua interface do Jellyfin.', 'Salvar',
+                    'Não foi possível verificar', 'Jellyfin {0} está disponível', 'O Jellyfin está atualizado', 'Versão instalada: {0}', 'última verificação: {0}', 'nunca', '{0} versões mais recentes',
+                    'Nova versão', 'Versão instalada', 'versão de teste', 'Ocorreu um erro. Consulte os registros do servidor.'
+                ],
+                nl: [
+                    'Controleren…', 'Nu controleren', 'Alle release-opmerkingen', 'Nieuw in Jellyfin {0}', 'Plugin-instellingen', 'Controle', 'Weergave', 'Vertaling',
+                    'Gevolgde GitHub-repository', 'Ook testversies melden (beta, rc)', 'GitHub-token (optioneel)',
+                    'Zonder token staat GitHub 60 verzoeken per uur toe, ruim voldoende. De controlefrequentie stel je in bij de geplande taken.',
+                    'Een banner op het dashboard tonen wanneer er een update beschikbaar is',
+                    'Bij elke nieuwe versie een item aan het activiteitenlogboek toevoegen',
+                    'De banner wordt bij het starten van de server aan de webinterface toegevoegd. Als de map van de webinterface niet kan worden aangepast (vooral bij Docker), installeer dan de plugin ‘File Transformation’. Deze pagina toont de status en de release-opmerkingen in alle gevallen.',
+                    'Vertaaldienst', 'Google Translate (gratis, zonder sleutel)', 'Geen vertaling (Engels)', 'De tekst van de release-opmerkingen wordt naar de gekozen dienst gestuurd.',
+                    'Adres van de LibreTranslate-server', 'LibreTranslate-API-sleutel (afhankelijk van de server optioneel)', 'DeepL-API-sleutel',
+                    'Gratis sleutels (eindigend op ‘:fx’) worden automatisch herkend.',
+                    'Vertaaltaal', 'Interfacetaal van elke gebruiker',
+                    'Standaard leest elke beheerder de release-opmerkingen in de taal van zijn Jellyfin-interface.', 'Opslaan',
+                    'Controle mislukt', 'Jellyfin {0} is beschikbaar', 'Jellyfin is up-to-date', 'Geïnstalleerde versie: {0}', 'laatst gecontroleerd: {0}', 'nooit', '{0} nieuwere versies',
+                    'Nieuwe versie', 'Geïnstalleerde versie', 'testversie', 'Er is een fout opgetreden. Bekijk de serverlogboeken.'
+                ]
+            };
+            var lang = 'fr';
+            var dict = {};
+
+            function setLanguage(code) {
+                lang = (code || 'en').toLowerCase().split('-')[0];
+                var texts = TEXTS[lang] || TEXTS.en;
+                if (!TEXTS[lang]) {
+                    lang = 'en';
+                }
+                dict = {};
+                KEYS.forEach(function (key, i) {
+                    dict[key] = texts[i];
+                });
+                page.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    el.textContent = t(el.getAttribute('data-i18n'));
+                });
+            }
+
+            function t(key) {
+                var text = dict[key] || key;
+                for (var i = 1; i < arguments.length; i++) {
+                    text = text.replace('{' + (i - 1) + '}', arguments[i]);
+                }
+                return text;
+            }
+
+            // ---- Outils -------------------------------------------------------
+
             function $(id) {
                 return page.querySelector('#' + id);
             }
 
             function showError(err) {
                 Dashboard.hideLoadingMsg();
-                Dashboard.alert(typeof err === 'string' ? err : 'Une erreur est survenue. Consultez les journaux du serveur.');
+                Dashboard.alert(typeof err === 'string' ? err : t('error'));
             }
 
-            // Le script du bandeau fournit l'affichage des nouveautés ; il est chargé ici s'il ne l'est pas déjà.
+            // Le script du bandeau fournit la langue et l'affichage des nouveautés ; il est chargé ici s'il ne l'est pas déjà.
             function client() {
                 if (window.ReleaseCheck) {
                     return Promise.resolve(window.ReleaseCheck);
@@ -186,33 +333,35 @@
                 var icon = $('rcIcon');
                 var title = $('rcTitle');
                 var detail = $('rcDetail');
-                var checked = status.LastChecked ? new Date(status.LastChecked).toLocaleString() : 'jamais';
+                var checked = status.LastChecked ? new Date(status.LastChecked).toLocaleString(lang) : t('never');
+                var installed = t('installed', status.CurrentVersion);
+                title.removeAttribute('data-i18n');
                 icon.className = 'material-icons';
                 if (status.Error && !status.UpdateAvailable) {
                     icon.textContent = 'error_outline';
                     icon.classList.add('rc-err');
-                    title.textContent = 'Vérification impossible';
-                    detail.textContent = status.Error + ' · version installée : ' + status.CurrentVersion;
+                    title.textContent = t('statusFailed');
+                    detail.textContent = status.Error + ' · ' + installed;
                 } else if (status.UpdateAvailable) {
                     icon.textContent = 'system_update';
                     icon.classList.add('rc-new');
                     var count = status.NewReleases.length;
-                    title.textContent = 'Jellyfin ' + status.LatestVersion + ' est disponible';
-                    detail.textContent = 'Version installée : ' + status.CurrentVersion
-                        + (count > 1 ? ' · ' + count + ' versions plus récentes' : '')
-                        + ' · dernière vérification : ' + checked;
+                    title.textContent = t('statusAvailable', status.LatestVersion);
+                    detail.textContent = installed
+                        + (count > 1 ? ' · ' + t('newerCount', count) : '')
+                        + ' · ' + t('lastChecked', checked);
                 } else {
                     icon.textContent = 'check_circle';
                     icon.classList.add('rc-ok');
-                    title.textContent = 'Jellyfin est à jour';
-                    detail.textContent = 'Version installée : ' + status.CurrentVersion + ' · dernière vérification : ' + checked;
+                    title.textContent = t('statusUpToDate');
+                    detail.textContent = installed + ' · ' + t('lastChecked', checked);
                 }
                 // Le dernier changelog est affiché ci-dessous ; la fenêtre sert quand plusieurs versions sont en attente.
                 $('rcOpen').style.display = status.NewReleases.length > 1 ? '' : 'none';
-                return showLatestChangelog(status, false);
+                return showLatestChangelog(status);
             }
 
-            function showLatestChangelog(status, force) {
+            function showLatestChangelog(status) {
                 var card = $('rcChangelogCard');
                 var release = status.LatestRelease;
                 if (!release) {
@@ -221,22 +370,22 @@
                     return Promise.resolve();
                 }
                 card.style.display = '';
-                if (!force && shownTag === release.Tag) {
+                if (shownTag === release.Tag) {
                     return Promise.resolve();
                 }
                 shownTag = release.Tag;
 
                 var badge = $('rcChangelogBadge');
-                $('rcChangelogTitle').textContent = 'Nouveautés de Jellyfin ' + release.Version;
+                $('rcChangelogTitle').textContent = t('latestTitle', release.Version);
                 badge.className = 'rc-badge';
                 if (status.UpdateAvailable) {
-                    badge.textContent = 'Nouvelle version';
+                    badge.textContent = t('badgeNew');
                     badge.classList.add('rc-badge-new');
                 } else {
-                    badge.textContent = 'Version installée';
+                    badge.textContent = t('badgeInstalled');
                 }
                 if (release.PreRelease) {
-                    badge.textContent += ' · version de test';
+                    badge.textContent += ' · ' + t('badgePre');
                 }
                 return client().then(function (rc) {
                     $('rcChangelogDate').textContent = rc.formatDate(release.PublishedAt);
@@ -275,19 +424,24 @@
 
             function fillLanguages(cultures, selected) {
                 var select = $('rcLanguage');
-                var options = ['<option value="">Langue de l\'interface de chaque utilisateur</option>'];
+                select.textContent = '';
+                function add(value, label) {
+                    var option = document.createElement('option');
+                    option.value = value;
+                    option.textContent = label;
+                    select.appendChild(option);
+                }
+                add('', t('languageDefault'));
                 cultures.slice().sort(function (a, b) {
                     return a.DisplayName.localeCompare(b.DisplayName);
                 }).forEach(function (c) {
-                    var code = c.TwoLetterISOLanguageName;
-                    if (code) {
-                        options.push('<option value="' + code + '">' + c.DisplayName + ' (' + code + ')</option>');
+                    if (c.TwoLetterISOLanguageName) {
+                        add(c.TwoLetterISOLanguageName, c.DisplayName + ' (' + c.TwoLetterISOLanguageName + ')');
                     }
                 });
-                select.innerHTML = options.join('');
                 select.value = selected || '';
                 if (selected && select.value !== selected) {
-                    select.insertAdjacentHTML('beforeend', '<option value="' + selected + '">' + selected + '</option>');
+                    add(selected, selected);
                     select.value = selected;
                 }
             }
@@ -331,7 +485,14 @@
             });
 
             Dashboard.showLoadingMsg();
-            Promise.all([ApiClient.getPluginConfiguration(pluginId), ApiClient.getCultures()]).then(function (results) {
+            // La langue vient du script du bandeau (langue de l'interface de l'utilisateur).
+            client().then(function (rc) {
+                setLanguage(rc.language());
+            }, function () {
+                setLanguage(navigator.language);
+            }).then(function () {
+                return Promise.all([ApiClient.getPluginConfiguration(pluginId), ApiClient.getCultures()]);
+            }).then(function (results) {
                 var config = results[0];
                 $('rcRepository').value = config.Repository || '';
                 $('rcPrereleases').checked = !!config.IncludePrereleases;

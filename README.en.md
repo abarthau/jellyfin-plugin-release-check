@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/abarthau/jellyfin-plugin-release-check/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/abarthau/jellyfin-plugin-release-check?label=release&color=8a5cf0"></a>
   <img alt="Jellyfin 12.4+" src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc">
-  <a href="LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
+  <a href="LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
   <a href="https://github.com/abarthau/jellyfin-plugin-release-check/wiki/English"><img alt="Documentation" src="https://img.shields.io/badge/docs-wiki-555"></a>
 </p>
 
@@ -19,7 +19,7 @@ A Jellyfin plugin that:
 - **displays the release notes on demand** for every version newer than the installed one, **translated into each administrator's interface language**, with a button to switch back to the original text;
 - adds an entry to the **activity log** for each new release (can be turned off).
 
-Releases are read from GitHub (`jellyfin/jellyfin` by default). The banner and the release notes window are available in English, French, German, Spanish, Italian, Portuguese and Dutch; release notes can be translated into any language supported by the chosen service.
+Releases are read from GitHub (`jellyfin/jellyfin` by default). The banner, the release notes window and the plugin page are available in English, French, German, Spanish, Italian, Portuguese and Dutch; release notes can be translated into any language supported by the chosen service.
 
 <p align="center"><img src="docs/images/how-it-works-en.svg" alt="How it works: GitHub, Release Check, then dashboard banner, plugin page and activity log" width="760"></p>
 
@@ -44,11 +44,11 @@ Jellyfin **12.4** or later is required.
 
 <p align="center"><img src="docs/images/dashboard-banner-en.svg" alt="“Jellyfin 12.5.0 is available” banner on the dashboard" width="760"></p>
 
-<p align="center"><img src="docs/images/plugin-page.svg" alt="Plugin page: status, latest translated changelog, settings (French interface)" width="760"></p>
+<p align="center"><img src="docs/images/plugin-page-en.svg" alt="Plugin page: status, latest translated changelog, settings" width="760"></p>
 
 - **Banner**: on the dashboard home page, when an update exists. *See what's new* opens the release notes window; *Hide* hides the banner until the next release.
-- **Plugin page** (dashboard menu → *Release Check*): check status and a *Check now* button, then the latest translated changelog, then the settings in a collapsible panel (Check, Display and Translation tabs). This page is currently in French only.
-- **Scheduled task** *Rechercher une nouvelle version de Jellyfin* (check for a new Jellyfin release): at startup, then every 6 hours (configurable in Scheduled Tasks).
+- **Plugin page** (dashboard menu → *Release Check*): check status and a *Check now* button, then the latest translated changelog, then the settings in a collapsible panel (Check, Display and Translation tabs). Like the banner, it follows your interface language.
+- **Scheduled task** *Check for a new Jellyfin release*: at startup, then every 6 hours (configurable in Scheduled Tasks).
 
 ### Banner display
 
@@ -108,4 +108,4 @@ All routes except the script require an administrator.
 
 ## License
 
-[AGPL-3.0](LICENSE)
+[GPL-3.0](LICENSE)

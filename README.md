@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/abarthau/jellyfin-plugin-release-check/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/abarthau/jellyfin-plugin-release-check?label=version&color=8a5cf0"></a>
   <img alt="Jellyfin 12.4+" src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc">
-  <a href="LICENSE"><img alt="Licence AGPL-3.0" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
+  <a href="LICENSE"><img alt="Licence GPL-3.0" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
   <a href="https://github.com/abarthau/jellyfin-plugin-release-check/wiki"><img alt="Documentation" src="https://img.shields.io/badge/documentation-wiki-555"></a>
 </p>
 
@@ -19,7 +19,7 @@ Plugin Jellyfin qui :
 - **affiche à la demande les nouveautés** de toutes les versions plus récentes que celle installée, **traduites dans la langue de l'interface** de chaque administrateur, avec un bouton pour revenir au texte original ;
 - ajoute une entrée au **journal d'activité** à chaque nouvelle version (désactivable).
 
-Les versions sont lues sur GitHub (dépôt `jellyfin/jellyfin` par défaut). Le bandeau et la fenêtre des nouveautés sont traduits en français, anglais, allemand, espagnol, italien, portugais et néerlandais ; les notes de version sont traduites dans n'importe quelle langue prise en charge par le service choisi.
+Les versions sont lues sur GitHub (dépôt `jellyfin/jellyfin` par défaut). Le bandeau, la fenêtre des nouveautés et la page du plugin sont traduits en français, anglais, allemand, espagnol, italien, portugais et néerlandais ; les notes de version sont traduites dans n'importe quelle langue prise en charge par le service choisi.
 
 <p align="center"><img src="docs/images/how-it-works.svg" alt="Fonctionnement : GitHub, Release Check, puis bandeau, page du plugin et journal d'activité" width="760"></p>
 
@@ -108,4 +108,4 @@ Toutes les routes, sauf le script, sont réservées aux administrateurs.
 
 ## Licence
 
-[AGPL-3.0](LICENSE)
+[GPL-3.0](LICENSE)

@@ -163,13 +163,13 @@ public sealed class ReleaseService(
         try
         {
             var version = ReleaseVersion.TryParse(latest.TagName)!;
-            var french = (serverConfiguration.Configuration.UICulture ?? string.Empty).StartsWith("fr", StringComparison.OrdinalIgnoreCase);
+            var texts = ServerText.For(serverConfiguration.Configuration.UICulture);
             var entry = new ActivityLog(
-                french ? $"Jellyfin {version} est disponible" : $"Jellyfin {version} is available",
+                string.Format(System.Globalization.CultureInfo.InvariantCulture, texts.Available, version),
                 "ReleaseCheckUpdateAvailable",
                 Guid.Empty)
             {
-                ShortOverview = french ? $"Version installée : {CurrentVersion}" : $"Installed version: {CurrentVersion}",
+                ShortOverview = string.Format(System.Globalization.CultureInfo.InvariantCulture, texts.Installed, CurrentVersion),
                 Overview = latest.HtmlUrl,
                 LogSeverity = LogLevel.Information
             };
