@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Release Check : les nouveautés de Jellyfin sur votre tableau de bord, dans votre langue" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/abarthau/jellyfin-plugin-release-check/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/abarthau/jellyfin-plugin-release-check?label=version&color=8a5cf0"></a>
+  <img alt="Jellyfin 12.4+" src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc">
+  <a href="LICENSE"><img alt="Licence AGPL-3.0" src="https://img.shields.io/github/license/abarthau/jellyfin-plugin-release-check?color=555"></a>
+  <a href="https://github.com/abarthau/jellyfin-plugin-release-check/wiki"><img alt="Documentation" src="https://img.shields.io/badge/documentation-wiki-555"></a>
+</p>
+
 # Release Check pour Jellyfin
 
 Plugin Jellyfin qui :
@@ -7,6 +18,10 @@ Plugin Jellyfin qui :
 - ajoute une entrée au **journal d'activité** à chaque nouvelle version (désactivable).
 
 Les versions sont lues sur GitHub (dépôt `jellyfin/jellyfin` par défaut). Le bandeau et la fenêtre des nouveautés sont traduits en français, anglais, allemand, espagnol, italien, portugais et néerlandais ; les notes de version sont traduites dans n'importe quelle langue prise en charge par le service choisi.
+
+<p align="center"><img src="docs/images/how-it-works.svg" alt="Fonctionnement : GitHub, Release Check, puis bandeau, page du plugin et journal d'activité" width="760"></p>
+
+📖 Documentation complète : [wiki du projet](https://github.com/abarthau/jellyfin-plugin-release-check/wiki).
 
 ## Installation
 
@@ -25,8 +40,12 @@ Jellyfin **12.4** ou plus récent est nécessaire.
 
 ## Utilisation
 
+<p align="center"><img src="docs/images/dashboard-banner.svg" alt="Bandeau « Jellyfin 12.5.0 est disponible » sur le tableau de bord" width="760"></p>
+
+<p align="center"><img src="docs/images/plugin-page.svg" alt="Page du plugin : état, dernier changelog traduit, configuration" width="760"></p>
+
 - **Bandeau** : sur la page d'accueil du tableau de bord, quand une mise à jour existe. *Voir les nouveautés* ouvre la fenêtre des notes de version ; *Masquer* le cache jusqu'à la version suivante.
-- **Page du plugin** (menu du tableau de bord → *Release Check*) : état de la vérification, bouton *Vérifier maintenant*, réglages.
+- **Page du plugin** (menu du tableau de bord → *Release Check*) : état de la vérification et bouton *Vérifier maintenant*, puis le dernier changelog traduit, puis la configuration dans un panneau repliable (onglets Vérification, Affichage, Traduction).
 - **Tâche planifiée** *Rechercher une nouvelle version de Jellyfin* : au démarrage puis toutes les 6 heures (modifiable dans les tâches planifiées).
 
 ### Affichage du bandeau
@@ -36,6 +55,8 @@ Au démarrage, le plugin ajoute une balise `<script>` à la page `index.html` de
 Si ce fichier n'est pas modifiable (certaines images Docker, paquets en lecture seule), installez le plugin [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) : Release Check l'utilise automatiquement et modifie alors la page à la volée, sans toucher au disque. La page du plugin, le journal d'activité et la tâche planifiée fonctionnent dans tous les cas.
 
 ## Traduction
+
+<p align="center"><img src="docs/images/translation.svg" alt="Notes de version en anglais traduites en français, mise en forme préservée" width="760"></p>
 
 | Service | Clé | Remarques |
 |---|---|---|
