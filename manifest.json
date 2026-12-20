@@ -8,6 +8,14 @@
     "owner": "abarthau",
     "versions": [
       {
+        "version": "1.2.0.0",
+        "changelog": "Notifications : message dans les sessions Jellyfin des administrateurs, et en option ntfy, Discord, Telegram ou webhook. Page du plugin traduite (fr, en, de, es, it, pt, nl). Tâche planifiée et journal d'activité dans la langue du serveur. Licence GPL-3.0.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/abarthau/jellyfin-plugin-release-check/releases/download/v1.2.0/release-check_1.2.0.zip",
+        "checksum": "60d853a2818f7552bf04f1b9107453cf",
+        "timestamp": "2026-12-20T11:04:27Z"
+      },
+      {
         "version": "1.1.0.0",
         "changelog": "Page du plugin : affichage du dernier changelog traduit sous l'état de la vérification, configuration regroupée dans un panneau repliable à onglets.",
         "targetAbi": "12.4.0.0",
