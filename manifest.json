@@ -6,6 +6,7 @@
     "description": "Affiche sur le tableau de bord qu'une nouvelle version de Jellyfin est disponible et présente ses notes de version traduites dans la langue de l'interface (Google, LibreTranslate ou DeepL).",
     "category": "General",
     "owner": "abarthau",
+    "imageUrl": "https://raw.githubusercontent.com/abarthau/jellyfin-plugin-release-check/main/docs/images/logo.png",
     "versions": [
       {
         "version": "1.2.0.0",

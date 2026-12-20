@@ -13,6 +13,8 @@ PLUGIN = {
     "description": "Affiche sur le tableau de bord qu'une nouvelle version de Jellyfin est disponible "
     "et présente ses notes de version traduites dans la langue de l'interface (Google, LibreTranslate ou DeepL).",
     "category": "General",
+    # Image affichée par Jellyfin dans le catalogue et la liste des plugins installés.
+    "imageUrl": "https://raw.githubusercontent.com/abarthau/jellyfin-plugin-release-check/main/docs/images/logo.png",
 }
 
 parser = argparse.ArgumentParser()
