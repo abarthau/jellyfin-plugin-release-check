@@ -46,7 +46,8 @@ public sealed record ReleaseStatus(
     IReadOnlyList<ReleaseInfo> NewReleases,
     DateTimeOffset? LastChecked,
     string? Error,
-    bool ShowBanner);
+    bool ShowBanner,
+    ReleaseInfo? LatestRelease);
 
 /// <summary>Interroge GitHub et garde en mémoire les versions plus récentes que le serveur.</summary>
 public sealed class ReleaseService(
@@ -60,6 +61,8 @@ public sealed class ReleaseService(
     private static readonly TimeSpan _minInterval = TimeSpan.FromMinutes(5);
 
     private readonly SemaphoreSlim _lock = new(1, 1);
+    // Toutes les versions retenues (de la plus récente à la plus ancienne), et celles plus récentes que le serveur.
+    private List<GitHubRelease> _all = [];
     private List<GitHubRelease> _newer = [];
     private DateTimeOffset? _lastChecked;
     private string? _error;
@@ -82,7 +85,7 @@ public sealed class ReleaseService(
 
     /// <summary>Retrouve une version (et ses notes) parmi celles déjà téléchargées.</summary>
     public GitHubRelease? FindRelease(string tag)
-        => _newer.FirstOrDefault(r => string.Equals(r.TagName, tag, StringComparison.OrdinalIgnoreCase));
+        => _all.FirstOrDefault(r => string.Equals(r.TagName, tag, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Interroge GitHub. Sans <paramref name="force"/>, ne le fait pas plus d'une fois toutes les 5 minutes.</summary>
     public async Task<ReleaseStatus> CheckAsync(bool force, CancellationToken cancellationToken)
@@ -100,14 +103,14 @@ public sealed class ReleaseService(
             {
                 var releases = await FetchReleasesAsync(repository, cancellationToken).ConfigureAwait(false);
                 var current = CurrentVersion;
-                _newer = releases
+                var sorted = releases
                     .Where(r => !r.Draft && (Config.IncludePrereleases || !r.PreRelease))
                     .Select(r => (Release: r, Version: ReleaseVersion.TryParse(r.TagName)))
                     .Where(x => x.Version is not null && (Config.IncludePrereleases || !x.Version.IsPreRelease))
-                    .Where(x => x.Version!.CompareTo(current) > 0)
                     .OrderByDescending(x => x.Version)
-                    .Select(x => x.Release)
                     .ToList();
+                _all = sorted.Select(x => x.Release).ToList();
+                _newer = sorted.Where(x => x.Version!.CompareTo(current) > 0).Select(x => x.Release).ToList();
                 _error = null;
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
@@ -182,15 +185,8 @@ public sealed class ReleaseService(
 
     private ReleaseStatus BuildStatus()
     {
-        var releases = _newer
-            .Select(r => new ReleaseInfo(
-                r.TagName,
-                ReleaseVersion.TryParse(r.TagName)!.ToString(),
-                string.IsNullOrWhiteSpace(r.Name) ? r.TagName : r.Name,
-                r.PublishedAt,
-                r.HtmlUrl,
-                r.PreRelease))
-            .ToList();
+        var releases = _newer.Select(ToInfo).ToList();
+        var latest = _all.FirstOrDefault();
 
         return new ReleaseStatus(
             CurrentVersion.ToString(),
@@ -199,6 +195,15 @@ public sealed class ReleaseService(
             releases,
             _lastChecked,
             _error,
-            Config.ShowDashboardBanner);
+            Config.ShowDashboardBanner,
+            latest is null ? null : ToInfo(latest));
     }
+
+    private static ReleaseInfo ToInfo(GitHubRelease r) => new(
+        r.TagName,
+        ReleaseVersion.TryParse(r.TagName)!.ToString(),
+        string.IsNullOrWhiteSpace(r.Name) ? r.TagName : r.Name,
+        r.PublishedAt,
+        r.HtmlUrl,
+        r.PreRelease);
 }

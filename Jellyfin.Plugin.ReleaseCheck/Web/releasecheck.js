@@ -473,13 +473,19 @@
             return;
         }
         details.setAttribute('data-loaded', '1');
+        fillChangelog(details, release.Tag).catch(function () {
+            details.removeAttribute('data-loaded');
+        });
+    }
 
+    /** Ajoute à « target » les notes de la version « tag » : traduites, avec bascule vers l'original. */
+    function fillChangelog(target, tag) {
         var tools = element('div', 'releasecheck-tools');
         var content = element('div', 'releasecheck-md', t('loading'));
-        details.appendChild(tools);
-        details.appendChild(content);
+        target.appendChild(tools);
+        target.appendChild(content);
 
-        getChangelog(release.Tag).then(function (log) {
+        return getChangelog(tag).then(function (log) {
             var showTranslated = log.Translated;
             var note = element('span', 'releasecheck-note');
             if (log.Error) {
@@ -522,11 +528,18 @@
                 tools.appendChild(a);
             }
             render();
-        }, function () {
+        }, function (err) {
             content.textContent = t('error');
             content.classList.add('releasecheck-error');
-            details.removeAttribute('data-loaded');
+            throw err;
         });
+    }
+
+    /** Affiche les notes d'une version dans un élément de la page (page de configuration). */
+    function showChangelog(target, tag) {
+        addStyles();
+        target.textContent = '';
+        return fillChangelog(target, tag).catch(function () { /* message déjà affiché */ });
     }
 
     /** Ouvre la fenêtre des nouveautés de toutes les versions plus récentes que le serveur. */
@@ -699,6 +712,8 @@
 
     window.ReleaseCheck = {
         open: openChangelog,
+        showChangelog: showChangelog,
+        formatDate: formatDate,
         getStatus: getStatus,
         checkNow: checkNow,
         renderMarkdown: renderMarkdown,
