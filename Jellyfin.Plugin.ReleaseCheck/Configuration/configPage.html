@@ -42,7 +42,7 @@
         #ReleaseCheckPage .rc-check input { width: 1.15em; height: 1.15em; margin: 0; accent-color: #00a4dc; }
         #ReleaseCheckPage .rc-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1.2em; }
         #ReleaseCheckPage .rc-actions button { margin: 0; }
-        #ReleaseCheckPage .rc-provider { display: none; }
+        #ReleaseCheckPage .rc-provider, #ReleaseCheckPage .rc-target { display: none; }
         #ReleaseCheckPage .fieldDescription { margin: -.8em 0 1.2em; }
     </style>
     <div data-role="content">
@@ -86,6 +86,7 @@
                         <button type="button" class="rc-tab active" data-tab="check" role="tab"><span class="material-icons" aria-hidden="true">update</span><span data-i18n="tabCheck">Vérification</span></button>
                         <button type="button" class="rc-tab" data-tab="display" role="tab"><span class="material-icons" aria-hidden="true">dashboard</span><span data-i18n="tabDisplay">Affichage</span></button>
                         <button type="button" class="rc-tab" data-tab="translation" role="tab"><span class="material-icons" aria-hidden="true">translate</span><span data-i18n="tabTranslation">Traduction</span></button>
+                        <button type="button" class="rc-tab" data-tab="notify" role="tab"><span class="material-icons" aria-hidden="true">notifications</span><span data-i18n="tabNotify">Notifications</span></button>
                     </div>
 
                     <form id="ReleaseCheckForm" novalidate>
@@ -145,8 +146,65 @@
                             <div class="fieldDescription" data-i18n="languageHelp">Par défaut, chaque administrateur lit les nouveautés dans la langue de son interface Jellyfin.</div>
                         </div>
 
+                        <div class="rc-panel" data-panel="notify" role="tabpanel">
+                            <label class="rc-check"><input type="checkbox" id="rcSessionMsg" /><span data-i18n="sessionMsg">Afficher un message dans les sessions Jellyfin des administrateurs</span></label>
+                            <div class="fieldDescription" style="margin-top:.4em" data-i18n="sessionHelp"></div>
+
+                            <label class="rc-field">
+                                <span data-i18n="target">Envoyer aussi à</span>
+                                <select id="rcTarget">
+                                    <option value="None" data-i18n="targetNone">Rien d'autre</option>
+                                    <option value="Ntfy">ntfy</option>
+                                    <option value="Discord">Discord</option>
+                                    <option value="Telegram">Telegram</option>
+                                    <option value="Webhook" data-i18n="targetWebhook">Webhook générique (JSON)</option>
+                                </select>
+                            </label>
+
+                            <div class="rc-target" data-target="Ntfy">
+                                <label class="rc-field">
+                                    <span data-i18n="ntfyUrl">Serveur ntfy</span>
+                                    <input type="url" id="rcNtfyUrl" placeholder="https://ntfy.sh" />
+                                </label>
+                                <label class="rc-field">
+                                    <span data-i18n="ntfyTopic">Sujet ntfy</span>
+                                    <input type="text" id="rcNtfyTopic" placeholder="jellyfin-xxxxxxxx" />
+                                </label>
+                                <label class="rc-field">
+                                    <span data-i18n="ntfyToken">Jeton d'accès ntfy (facultatif)</span>
+                                    <input type="password" id="rcNtfyToken" autocomplete="off" />
+                                </label>
+                                <div class="fieldDescription" data-i18n="ntfyHelp"></div>
+                            </div>
+                            <div class="rc-target" data-target="Discord">
+                                <label class="rc-field">
+                                    <span data-i18n="discordUrl">URL du webhook Discord</span>
+                                    <input type="password" id="rcDiscordUrl" autocomplete="off" placeholder="https://discord.com/api/webhooks/…" />
+                                </label>
+                            </div>
+                            <div class="rc-target" data-target="Telegram">
+                                <label class="rc-field">
+                                    <span data-i18n="telegramToken">Jeton du bot Telegram</span>
+                                    <input type="password" id="rcTelegramToken" autocomplete="off" />
+                                </label>
+                                <label class="rc-field">
+                                    <span data-i18n="telegramChat">Identifiant de la conversation Telegram</span>
+                                    <input type="text" id="rcTelegramChat" />
+                                </label>
+                                <div class="fieldDescription" data-i18n="telegramHelp"></div>
+                            </div>
+                            <div class="rc-target" data-target="Webhook">
+                                <label class="rc-field">
+                                    <span data-i18n="webhookUrl">URL du webhook</span>
+                                    <input type="url" id="rcWebhookUrl" placeholder="http://homeassistant.local:8123/api/webhook/…" />
+                                </label>
+                                <div class="fieldDescription" data-i18n="webhookHelp"></div>
+                            </div>
+                        </div>
+
                         <div class="rc-actions">
                             <button type="submit" class="raised button-submit emby-button"><span data-i18n="save">Enregistrer</span></button>
+                            <button type="button" id="rcTest" class="raised emby-button" style="display:none"><span data-i18n="test">Envoyer une notification de test</span></button>
                         </div>
                     </form>
                 </div>
@@ -159,6 +217,7 @@
             var page = document.querySelector('#ReleaseCheckPage');
             var form = page.querySelector('#ReleaseCheckForm');
             var provider = page.querySelector('#rcProvider');
+            var target = page.querySelector('#rcTarget');
             var shownTag = null;
 
             // ---- Traductions de la page ------------------------------------
@@ -169,7 +228,8 @@
                 'provider', 'providerGoogle', 'providerNone', 'providerHelp', 'libreUrl', 'libreKey', 'deeplKey', 'deeplHelp',
                 'language', 'languageDefault', 'languageHelp', 'save',
                 'statusFailed', 'statusAvailable', 'statusUpToDate', 'installed', 'lastChecked', 'never', 'newerCount',
-                'badgeNew', 'badgeInstalled', 'badgePre', 'error'
+                'badgeNew', 'badgeInstalled', 'badgePre', 'error',
+                'tabNotify', 'sessionMsg', 'sessionHelp', 'target', 'targetNone', 'targetWebhook', 'ntfyUrl', 'ntfyTopic', 'ntfyToken', 'ntfyHelp', 'discordUrl', 'telegramToken', 'telegramChat', 'telegramHelp', 'webhookUrl', 'webhookHelp', 'test', 'testOk', 'testFail'
             ];
             var TEXTS = {
                 fr: [
@@ -185,7 +245,8 @@
                     'Langue de traduction', 'Langue de l\'interface de chaque utilisateur',
                     'Par défaut, chaque administrateur lit les nouveautés dans la langue de son interface Jellyfin.', 'Enregistrer',
                     'Vérification impossible', 'Jellyfin {0} est disponible', 'Jellyfin est à jour', 'Version installée : {0}', 'dernière vérification : {0}', 'jamais', '{0} versions plus récentes',
-                    'Nouvelle version', 'Version installée', 'version de test', 'Une erreur est survenue. Consultez les journaux du serveur.'
+                    'Nouvelle version', 'Version installée', 'version de test', 'Une erreur est survenue. Consultez les journaux du serveur.',
+                    'Notifications', 'Afficher un message dans les sessions Jellyfin des administrateurs', 'Le message apparaît sur chaque appareil connecté (navigateur, mobile, TV). Un administrateur absent le voit à sa prochaine connexion. Une seule fois par version.', 'Envoyer aussi à', 'Rien d\'autre', 'Webhook générique (JSON)', 'Serveur ntfy', 'Sujet ntfy', 'Jeton d\'accès ntfy (facultatif)', 'Abonnez-vous à ce sujet dans l\'application ntfy. Sur ntfy.sh, toute personne qui connaît le nom du sujet peut le lire : choisissez un nom difficile à deviner.', 'URL du webhook Discord', 'Jeton du bot Telegram', 'Identifiant de la conversation Telegram', 'Créez un bot avec @BotFather, envoyez-lui un message, puis indiquez l\'identifiant de votre conversation (donné par exemple par @userinfobot).', 'URL du webhook', 'Un message JSON (événement, versions, lien, nouveautés traduites) est envoyé en POST : adapté à Home Assistant, n8n ou Apprise.', 'Envoyer une notification de test', 'Notification de test envoyée.', 'La notification de test a échoué : {0}'
                 ],
                 en: [
                     'Checking…', 'Check now', 'All release notes', 'What\'s new in Jellyfin {0}', 'Plugin settings', 'Check', 'Display', 'Translation',
@@ -200,7 +261,8 @@
                     'Translation language', 'Each user\'s interface language',
                     'By default, each administrator reads release notes in their Jellyfin interface language.', 'Save',
                     'Check failed', 'Jellyfin {0} is available', 'Jellyfin is up to date', 'Installed version: {0}', 'last checked: {0}', 'never', '{0} newer versions',
-                    'New version', 'Installed version', 'test version', 'An error occurred. Check the server logs.'
+                    'New version', 'Installed version', 'test version', 'An error occurred. Check the server logs.',
+                    'Notifications', 'Show a message in administrators\' Jellyfin sessions', 'The message appears on every connected device (web, mobile, TV). An administrator who is away sees it at their next sign-in. Once per release.', 'Also send to', 'Nothing else', 'Generic webhook (JSON)', 'ntfy server', 'ntfy topic', 'ntfy access token (optional)', 'Subscribe to this topic in the ntfy app. On ntfy.sh, anyone who knows the topic name can read it: pick a hard-to-guess name.', 'Discord webhook URL', 'Telegram bot token', 'Telegram chat ID', 'Create a bot with @BotFather, send it a message, then enter your chat ID (given for example by @userinfobot).', 'Webhook URL', 'A JSON message (event, versions, link, translated release notes) is sent by POST: suitable for Home Assistant, n8n or Apprise.', 'Send a test notification', 'Test notification sent.', 'Test notification failed: {0}'
                 ],
                 de: [
                     'Wird geprüft…', 'Jetzt prüfen', 'Alle Neuigkeiten', 'Neuigkeiten in Jellyfin {0}', 'Plugin-Einstellungen', 'Prüfung', 'Anzeige', 'Übersetzung',
@@ -215,7 +277,8 @@
                     'Übersetzungssprache', 'Oberflächensprache jedes Benutzers',
                     'Standardmäßig liest jeder Administrator die Neuigkeiten in der Sprache seiner Jellyfin-Oberfläche.', 'Speichern',
                     'Prüfung fehlgeschlagen', 'Jellyfin {0} ist verfügbar', 'Jellyfin ist aktuell', 'Installierte Version: {0}', 'zuletzt geprüft: {0}', 'nie', '{0} neuere Versionen',
-                    'Neue Version', 'Installierte Version', 'Testversion', 'Ein Fehler ist aufgetreten. Bitte prüfen Sie die Serverprotokolle.'
+                    'Neue Version', 'Installierte Version', 'Testversion', 'Ein Fehler ist aufgetreten. Bitte prüfen Sie die Serverprotokolle.',
+                    'Benachrichtigungen', 'Eine Nachricht in den Jellyfin-Sitzungen der Administratoren anzeigen', 'Die Nachricht erscheint auf jedem verbundenen Gerät (Browser, Mobilgerät, TV). Ein abwesender Administrator sieht sie bei der nächsten Anmeldung. Nur einmal pro Version.', 'Zusätzlich senden an', 'Nichts weiter', 'Allgemeiner Webhook (JSON)', 'ntfy-Server', 'ntfy-Thema', 'ntfy-Zugriffstoken (optional)', 'Abonnieren Sie dieses Thema in der ntfy-App. Auf ntfy.sh kann jeder, der den Namen kennt, das Thema lesen: Wählen Sie einen schwer zu erratenden Namen.', 'Discord-Webhook-URL', 'Telegram-Bot-Token', 'Telegram-Chat-ID', 'Erstellen Sie mit @BotFather einen Bot, schicken Sie ihm eine Nachricht und geben Sie dann Ihre Chat-ID an (z. B. von @userinfobot).', 'Webhook-URL', 'Eine JSON-Nachricht (Ereignis, Versionen, Link, übersetzte Neuigkeiten) wird per POST gesendet: geeignet für Home Assistant, n8n oder Apprise.', 'Testbenachrichtigung senden', 'Testbenachrichtigung gesendet.', 'Testbenachrichtigung fehlgeschlagen: {0}'
                 ],
                 es: [
                     'Comprobando…', 'Comprobar ahora', 'Todas las novedades', 'Novedades de Jellyfin {0}', 'Configuración del plugin', 'Comprobación', 'Visualización', 'Traducción',
@@ -230,7 +293,8 @@
                     'Idioma de traducción', 'Idioma de la interfaz de cada usuario',
                     'Por defecto, cada administrador lee las novedades en el idioma de su interfaz de Jellyfin.', 'Guardar',
                     'No se pudo comprobar', 'Jellyfin {0} está disponible', 'Jellyfin está actualizado', 'Versión instalada: {0}', 'última comprobación: {0}', 'nunca', '{0} versiones más recientes',
-                    'Nueva versión', 'Versión instalada', 'versión de prueba', 'Se ha producido un error. Consulte los registros del servidor.'
+                    'Nueva versión', 'Versión instalada', 'versión de prueba', 'Se ha producido un error. Consulte los registros del servidor.',
+                    'Notificaciones', 'Mostrar un mensaje en las sesiones de Jellyfin de los administradores', 'El mensaje aparece en cada dispositivo conectado (navegador, móvil, TV). Un administrador ausente lo verá en su próximo inicio de sesión. Una sola vez por versión.', 'Enviar también a', 'Nada más', 'Webhook genérico (JSON)', 'Servidor ntfy', 'Tema de ntfy', 'Token de acceso de ntfy (opcional)', 'Suscríbase a este tema en la aplicación ntfy. En ntfy.sh, cualquiera que conozca el nombre del tema puede leerlo: elija un nombre difícil de adivinar.', 'URL del webhook de Discord', 'Token del bot de Telegram', 'ID del chat de Telegram', 'Cree un bot con @BotFather, envíele un mensaje y luego indique el ID de su chat (lo da por ejemplo @userinfobot).', 'URL del webhook', 'Se envía un mensaje JSON (evento, versiones, enlace, novedades traducidas) por POST: apto para Home Assistant, n8n o Apprise.', 'Enviar una notificación de prueba', 'Notificación de prueba enviada.', 'La notificación de prueba ha fallado: {0}'
                 ],
                 it: [
                     'Verifica in corso…', 'Verifica ora', 'Tutte le novità', 'Novità di Jellyfin {0}', 'Configurazione del plugin', 'Verifica', 'Visualizzazione', 'Traduzione',
@@ -245,7 +309,8 @@
                     'Lingua di traduzione', 'Lingua dell\'interfaccia di ogni utente',
                     'Per impostazione predefinita, ogni amministratore legge le novità nella lingua della propria interfaccia Jellyfin.', 'Salva',
                     'Verifica non riuscita', 'Jellyfin {0} è disponibile', 'Jellyfin è aggiornato', 'Versione installata: {0}', 'ultima verifica: {0}', 'mai', '{0} versioni più recenti',
-                    'Nuova versione', 'Versione installata', 'versione di prova', 'Si è verificato un errore. Consulta i log del server.'
+                    'Nuova versione', 'Versione installata', 'versione di prova', 'Si è verificato un errore. Consulta i log del server.',
+                    'Notifiche', 'Mostra un messaggio nelle sessioni Jellyfin degli amministratori', 'Il messaggio appare su ogni dispositivo connesso (browser, mobile, TV). Un amministratore assente lo vedrà al prossimo accesso. Una sola volta per versione.', 'Invia anche a', 'Nient\'altro', 'Webhook generico (JSON)', 'Server ntfy', 'Argomento ntfy', 'Token di accesso ntfy (facoltativo)', 'Iscriviti a questo argomento nell\'app ntfy. Su ntfy.sh chiunque conosca il nome dell\'argomento può leggerlo: scegli un nome difficile da indovinare.', 'URL del webhook Discord', 'Token del bot Telegram', 'ID della chat Telegram', 'Crea un bot con @BotFather, inviagli un messaggio, poi inserisci l\'ID della tua chat (fornito ad esempio da @userinfobot).', 'URL del webhook', 'Un messaggio JSON (evento, versioni, link, novità tradotte) viene inviato in POST: adatto a Home Assistant, n8n o Apprise.', 'Invia una notifica di prova', 'Notifica di prova inviata.', 'Notifica di prova non riuscita: {0}'
                 ],
                 pt: [
                     'Verificando…', 'Verificar agora', 'Todas as novidades', 'Novidades do Jellyfin {0}', 'Configuração do plugin', 'Verificação', 'Exibição', 'Tradução',
@@ -260,7 +325,8 @@
                     'Idioma da tradução', 'Idioma da interface de cada usuário',
                     'Por padrão, cada administrador lê as novidades no idioma da sua interface do Jellyfin.', 'Salvar',
                     'Não foi possível verificar', 'Jellyfin {0} está disponível', 'O Jellyfin está atualizado', 'Versão instalada: {0}', 'última verificação: {0}', 'nunca', '{0} versões mais recentes',
-                    'Nova versão', 'Versão instalada', 'versão de teste', 'Ocorreu um erro. Consulte os registros do servidor.'
+                    'Nova versão', 'Versão instalada', 'versão de teste', 'Ocorreu um erro. Consulte os registros do servidor.',
+                    'Notificações', 'Exibir uma mensagem nas sessões do Jellyfin dos administradores', 'A mensagem aparece em cada dispositivo conectado (navegador, celular, TV). Um administrador ausente a verá no próximo login. Apenas uma vez por versão.', 'Enviar também para', 'Nada mais', 'Webhook genérico (JSON)', 'Servidor ntfy', 'Tópico do ntfy', 'Token de acesso do ntfy (opcional)', 'Inscreva-se neste tópico no aplicativo ntfy. No ntfy.sh, qualquer pessoa que conheça o nome do tópico pode lê-lo: escolha um nome difícil de adivinhar.', 'URL do webhook do Discord', 'Token do bot do Telegram', 'ID do chat do Telegram', 'Crie um bot com @BotFather, envie uma mensagem para ele e informe o ID do seu chat (fornecido, por exemplo, por @userinfobot).', 'URL do webhook', 'Uma mensagem JSON (evento, versões, link, novidades traduzidas) é enviada por POST: adequada para Home Assistant, n8n ou Apprise.', 'Enviar uma notificação de teste', 'Notificação de teste enviada.', 'A notificação de teste falhou: {0}'
                 ],
                 nl: [
                     'Controleren…', 'Nu controleren', 'Alle release-opmerkingen', 'Nieuw in Jellyfin {0}', 'Plugin-instellingen', 'Controle', 'Weergave', 'Vertaling',
@@ -275,7 +341,8 @@
                     'Vertaaltaal', 'Interfacetaal van elke gebruiker',
                     'Standaard leest elke beheerder de release-opmerkingen in de taal van zijn Jellyfin-interface.', 'Opslaan',
                     'Controle mislukt', 'Jellyfin {0} is beschikbaar', 'Jellyfin is up-to-date', 'Geïnstalleerde versie: {0}', 'laatst gecontroleerd: {0}', 'nooit', '{0} nieuwere versies',
-                    'Nieuwe versie', 'Geïnstalleerde versie', 'testversie', 'Er is een fout opgetreden. Bekijk de serverlogboeken.'
+                    'Nieuwe versie', 'Geïnstalleerde versie', 'testversie', 'Er is een fout opgetreden. Bekijk de serverlogboeken.',
+                    'Meldingen', 'Een bericht tonen in de Jellyfin-sessies van beheerders', 'Het bericht verschijnt op elk verbonden apparaat (browser, mobiel, tv). Een afwezige beheerder ziet het bij de volgende aanmelding. Eén keer per versie.', 'Ook versturen naar', 'Niets anders', 'Algemene webhook (JSON)', 'ntfy-server', 'ntfy-onderwerp', 'ntfy-toegangstoken (optioneel)', 'Abonneer je op dit onderwerp in de ntfy-app. Op ntfy.sh kan iedereen die de naam kent het onderwerp lezen: kies een moeilijk te raden naam.', 'Discord-webhook-URL', 'Telegram-bottoken', 'Telegram-chat-ID', 'Maak een bot met @BotFather, stuur hem een bericht en vul daarna je chat-ID in (bijvoorbeeld te vinden via @userinfobot).', 'Webhook-URL', 'Er wordt een JSON-bericht (gebeurtenis, versies, link, vertaalde release-opmerkingen) via POST verstuurd: geschikt voor Home Assistant, n8n of Apprise.', 'Testmelding versturen', 'Testmelding verstuurd.', 'Testmelding mislukt: {0}'
                 ]
             };
             var lang = 'fr';
@@ -411,6 +478,18 @@
                 });
             }
 
+            function updateTargetFields() {
+                page.querySelectorAll('.rc-target').forEach(function (el) {
+                    el.style.display = el.getAttribute('data-target') === target.value ? 'block' : 'none';
+                });
+                updateTestButton();
+            }
+
+            // Le test n'a de sens que si au moins une notification est activée.
+            function updateTestButton() {
+                $('rcTest').style.display = $('rcSessionMsg').checked || target.value !== 'None' ? '' : 'none';
+            }
+
             function selectTab(name) {
                 page.querySelectorAll('.rc-tab').forEach(function (tab) {
                     var active = tab.getAttribute('data-tab') === name;
@@ -453,6 +532,17 @@
             });
 
             provider.addEventListener('change', updateProviderFields);
+            target.addEventListener('change', updateTargetFields);
+
+            $('rcTest').addEventListener('click', function () {
+                Dashboard.showLoadingMsg();
+                saveConfiguration().then(function () {
+                    return ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl('ReleaseCheck/TestNotification'), dataType: 'json' });
+                }).then(function (errors) {
+                    Dashboard.hideLoadingMsg();
+                    Dashboard.alert(errors && errors.length ? t('testFail', errors.join(' · ')) : t('testOk'));
+                }, showError);
+            });
 
             $('rcCheck').addEventListener('click', function () {
                 Dashboard.showLoadingMsg();
@@ -463,10 +553,10 @@
                 client().then(function (rc) { rc.open(); }, showError);
             });
 
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                Dashboard.showLoadingMsg();
-                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+            $('rcSessionMsg').addEventListener('change', updateTestButton);
+
+            function saveConfiguration() {
+                return ApiClient.getPluginConfiguration(pluginId).then(function (config) {
                     config.Repository = $('rcRepository').value.trim() || 'jellyfin/jellyfin';
                     config.IncludePrereleases = $('rcPrereleases').checked;
                     config.GitHubToken = $('rcToken').value.trim();
@@ -477,8 +567,23 @@
                     config.LibreTranslateApiKey = $('rcLibreKey').value.trim();
                     config.DeepLApiKey = $('rcDeepLKey').value.trim();
                     config.TargetLanguage = $('rcLanguage').value;
+                    config.SendSessionMessages = $('rcSessionMsg').checked;
+                    config.NotificationTarget = target.value;
+                    config.NtfyUrl = $('rcNtfyUrl').value.trim() || 'https://ntfy.sh';
+                    config.NtfyTopic = $('rcNtfyTopic').value.trim();
+                    config.NtfyToken = $('rcNtfyToken').value.trim();
+                    config.DiscordWebhookUrl = $('rcDiscordUrl').value.trim();
+                    config.TelegramBotToken = $('rcTelegramToken').value.trim();
+                    config.TelegramChatId = $('rcTelegramChat').value.trim();
+                    config.WebhookUrl = $('rcWebhookUrl').value.trim();
                     return ApiClient.updatePluginConfiguration(pluginId, config);
-                }).then(function (result) {
+                });
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                saveConfiguration().then(function (result) {
                     Dashboard.processPluginConfigurationUpdateResult(result);
                     return refreshStatus(true);
                 }).catch(showError);
@@ -504,7 +609,17 @@
                 $('rcLibreKey').value = config.LibreTranslateApiKey || '';
                 $('rcDeepLKey').value = config.DeepLApiKey || '';
                 fillLanguages(results[1] || [], config.TargetLanguage);
+                $('rcSessionMsg').checked = config.SendSessionMessages !== false;
+                target.value = config.NotificationTarget || 'None';
+                $('rcNtfyUrl').value = config.NtfyUrl || '';
+                $('rcNtfyTopic').value = config.NtfyTopic || '';
+                $('rcNtfyToken').value = config.NtfyToken || '';
+                $('rcDiscordUrl').value = config.DiscordWebhookUrl || '';
+                $('rcTelegramToken').value = config.TelegramBotToken || '';
+                $('rcTelegramChat').value = config.TelegramChatId || '';
+                $('rcWebhookUrl').value = config.WebhookUrl || '';
                 updateProviderFields();
+                updateTargetFields();
                 Dashboard.hideLoadingMsg();
                 return refreshStatus(false);
             }).catch(showError);

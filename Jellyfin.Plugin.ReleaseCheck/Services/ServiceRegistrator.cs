@@ -11,6 +11,8 @@ public class ServiceRegistrator : IPluginServiceRegistrator
     {
         serviceCollection.AddSingleton<ReleaseService>();
         serviceCollection.AddSingleton<TranslationService>();
+        serviceCollection.AddSingleton<NotificationService>();
+        serviceCollection.AddHostedService(provider => provider.GetRequiredService<NotificationService>());
         serviceCollection.AddHostedService<ScriptInjector>();
     }
 }

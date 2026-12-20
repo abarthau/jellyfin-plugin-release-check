@@ -76,6 +76,13 @@ Equal(
     await Translate("* Fix `foo` crash in #12", Lossy),
     "repère perdu : traduction morceau par morceau");
 
+// ---- Extrait des nouveautés (notifications) ----------------------------------
+
+var notes = "<!-- modèle -->\n# 🚀 Jellyfin 12.5\n\n![logo](https://x/y.png)\n\n## **Changements**\n\n* Correction A\n* Correction B\n";
+Equal("# 🚀 Jellyfin 12.5\n\n## **Changements**\n\n* Correction A\n* Correction B", NotesExcerpt.Make(notes, markdown: true), "extrait Markdown sans image ni commentaire");
+Equal("🚀 Jellyfin 12.5\n\nChangements\n\n* Correction A\n* Correction B", NotesExcerpt.Make(notes, markdown: false), "extrait en texte brut");
+Equal("# 🚀 Jellyfin 12.5\n\n## **Changements**\n…", NotesExcerpt.Make(notes, markdown: true, maxLength: 40), "extrait coupé à une fin de ligne");
+
 // ---- Essai réel (facultatif) -------------------------------------------------
 
 if (args.Length > 0 && args[0] == "--live")

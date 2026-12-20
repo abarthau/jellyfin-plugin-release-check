@@ -55,6 +55,7 @@ public sealed class ReleaseService(
     IServerApplicationHost applicationHost,
     IActivityManager activityManager,
     IServerConfigurationManager serverConfiguration,
+    NotificationService notifications,
     ILogger<ReleaseService> logger)
 {
     // Évite de solliciter GitHub à chaque affichage du tableau de bord.
@@ -82,6 +83,9 @@ public sealed class ReleaseService(
 
         return BuildStatus();
     }
+
+    /// <summary>Dernière version publiée (même si elle est déjà installée).</summary>
+    public GitHubRelease? LatestRelease => _all.FirstOrDefault();
 
     /// <summary>Retrouve une version (et ses notes) parmi celles déjà téléchargées.</summary>
     public GitHubRelease? FindRelease(string tag)
@@ -128,6 +132,15 @@ public sealed class ReleaseService(
         }
 
         await NotifyAsync().ConfigureAwait(false);
+        try
+        {
+            await notifications.NotifyAsync(_newer.FirstOrDefault(), CurrentVersion, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Impossible d'envoyer les notifications de nouvelle version");
+        }
+
         return BuildStatus();
     }
 
@@ -165,11 +178,11 @@ public sealed class ReleaseService(
             var version = ReleaseVersion.TryParse(latest.TagName)!;
             var texts = ServerText.For(serverConfiguration.Configuration.UICulture);
             var entry = new ActivityLog(
-                string.Format(System.Globalization.CultureInfo.InvariantCulture, texts.Available, version),
+                ServerText.Format(texts.Available, version),
                 "ReleaseCheckUpdateAvailable",
                 Guid.Empty)
             {
-                ShortOverview = string.Format(System.Globalization.CultureInfo.InvariantCulture, texts.Installed, CurrentVersion),
+                ShortOverview = ServerText.Format(texts.Installed, CurrentVersion),
                 Overview = latest.HtmlUrl,
                 LogSeverity = LogLevel.Information
             };

@@ -13,6 +13,7 @@
     <Compile Include="../Jellyfin.Plugin.ReleaseCheck/Services/ReleaseVersion.cs" />
     <Compile Include="../Jellyfin.Plugin.ReleaseCheck/Services/MarkdownTranslator.cs" />
     <Compile Include="../Jellyfin.Plugin.ReleaseCheck/Services/IndexHtml.cs" />
+    <Compile Include="../Jellyfin.Plugin.ReleaseCheck/Services/NotesExcerpt.cs" />
   </ItemGroup>
 
 </Project>

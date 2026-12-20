@@ -18,6 +18,25 @@ public enum TranslationProvider
     DeepL
 }
 
+/// <summary>Service qui reçoit la notification d'une nouvelle version.</summary>
+public enum NotificationTarget
+{
+    /// <summary>Aucun envoi externe.</summary>
+    None,
+
+    /// <summary>ntfy (ntfy.sh ou serveur auto-hébergé).</summary>
+    Ntfy,
+
+    /// <summary>Webhook Discord.</summary>
+    Discord,
+
+    /// <summary>Bot Telegram.</summary>
+    Telegram,
+
+    /// <summary>Webhook générique en JSON (Home Assistant, n8n, Apprise…).</summary>
+    Webhook
+}
+
 /// <summary>Réglages du plugin.</summary>
 public class PluginConfiguration : BasePluginConfiguration
 {
@@ -49,4 +68,32 @@ public class PluginConfiguration : BasePluginConfiguration
     public string LibreTranslateApiKey { get; set; } = string.Empty;
 
     public string DeepLApiKey { get; set; } = string.Empty;
+
+    /// <summary>Afficher un message dans les sessions Jellyfin des administrateurs.</summary>
+    public bool SendSessionMessages { get; set; } = true;
+
+    /// <summary>Version déjà signalée par message, et administrateurs qui l'ont reçu.</summary>
+    public string SessionNotifiedVersion { get; set; } = string.Empty;
+
+    public List<string> SessionNotifiedUsers { get; set; } = [];
+
+    public NotificationTarget NotificationTarget { get; set; } = NotificationTarget.None;
+
+    public string NtfyUrl { get; set; } = "https://ntfy.sh";
+
+    public string NtfyTopic { get; set; } = string.Empty;
+
+    /// <summary>Jeton ntfy facultatif (sujets protégés).</summary>
+    public string NtfyToken { get; set; } = string.Empty;
+
+    public string DiscordWebhookUrl { get; set; } = string.Empty;
+
+    public string TelegramBotToken { get; set; } = string.Empty;
+
+    public string TelegramChatId { get; set; } = string.Empty;
+
+    public string WebhookUrl { get; set; } = string.Empty;
+
+    /// <summary>Dernière version déjà envoyée au service externe.</summary>
+    public string ExternalNotifiedVersion { get; set; } = string.Empty;
 }

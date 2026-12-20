@@ -17,7 +17,8 @@ Plugin Jellyfin qui :
 
 - **signale sur le tableau de bord** qu'une nouvelle version de Jellyfin est disponible (bandeau en haut du tableau de bord, visible des administrateurs) ;
 - **affiche à la demande les nouveautés** de toutes les versions plus récentes que celle installée, **traduites dans la langue de l'interface** de chaque administrateur, avec un bouton pour revenir au texte original ;
-- ajoute une entrée au **journal d'activité** à chaque nouvelle version (désactivable).
+- ajoute une entrée au **journal d'activité** à chaque nouvelle version (désactivable) ;
+- **prévient les administrateurs** : message dans leurs sessions Jellyfin (navigateur, mobile, TV), et en option notification **ntfy**, **Discord**, **Telegram** ou **webhook** avec un extrait des nouveautés traduites.
 
 Les versions sont lues sur GitHub (dépôt `jellyfin/jellyfin` par défaut). Le bandeau, la fenêtre des nouveautés et la page du plugin sont traduits en français, anglais, allemand, espagnol, italien, portugais et néerlandais ; les notes de version sont traduites dans n'importe quelle langue prise en charge par le service choisi.
 
@@ -47,7 +48,8 @@ Jellyfin **12.4** ou plus récent est nécessaire.
 <p align="center"><img src="docs/images/plugin-page.svg" alt="Page du plugin : état, dernier changelog traduit, configuration" width="760"></p>
 
 - **Bandeau** : sur la page d'accueil du tableau de bord, quand une mise à jour existe. *Voir les nouveautés* ouvre la fenêtre des notes de version ; *Masquer* le cache jusqu'à la version suivante.
-- **Page du plugin** (menu du tableau de bord → *Release Check*) : état de la vérification et bouton *Vérifier maintenant*, puis le dernier changelog traduit, puis la configuration dans un panneau repliable (onglets Vérification, Affichage, Traduction).
+- **Page du plugin** (menu du tableau de bord → *Release Check*) : état de la vérification et bouton *Vérifier maintenant*, puis le dernier changelog traduit, puis la configuration dans un panneau repliable (onglets Vérification, Affichage, Traduction, Notifications).
+- **Notifications** : chaque administrateur reçoit une fois par version un message dans ses sessions Jellyfin ouvertes, ou à sa prochaine connexion. En option, la nouvelle version est aussi envoyée à ntfy, Discord, Telegram ou un webhook JSON (Home Assistant, n8n, Apprise…). Un bouton envoie une notification de test.
 - **Tâche planifiée** *Rechercher une nouvelle version de Jellyfin* : au démarrage puis toutes les 6 heures (modifiable dans les tâches planifiées).
 
 ### Affichage du bandeau
@@ -104,6 +106,7 @@ Toutes les routes, sauf le script, sont réservées aux administrateurs.
 | `GET /ReleaseCheck/Status` | Version installée, versions plus récentes, date de vérification |
 | `POST /ReleaseCheck/Check` | Interroge GitHub immédiatement |
 | `GET /ReleaseCheck/Changelog?tag=v12.5.0&lang=fr` | Notes d'une version, originales et traduites |
+| `POST /ReleaseCheck/TestNotification` | Envoie une notification de test (sessions de l'appelant et service externe) ; renvoie les erreurs |
 | `GET /ReleaseCheck/ClientScript` | Script du bandeau (public) |
 
 ## Licence

@@ -17,7 +17,8 @@ A Jellyfin plugin that:
 
 - **shows a banner on the dashboard** when a new Jellyfin release is available (at the top of the dashboard home page, for administrators);
 - **displays the release notes on demand** for every version newer than the installed one, **translated into each administrator's interface language**, with a button to switch back to the original text;
-- adds an entry to the **activity log** for each new release (can be turned off).
+- adds an entry to the **activity log** for each new release (can be turned off);
+- **notifies administrators**: a message in their Jellyfin sessions (web, mobile, TV), and optionally a **ntfy**, **Discord**, **Telegram** or **webhook** notification with an excerpt of the translated release notes.
 
 Releases are read from GitHub (`jellyfin/jellyfin` by default). The banner, the release notes window and the plugin page are available in English, French, German, Spanish, Italian, Portuguese and Dutch; release notes can be translated into any language supported by the chosen service.
 
@@ -47,7 +48,8 @@ Jellyfin **12.4** or later is required.
 <p align="center"><img src="docs/images/plugin-page-en.svg" alt="Plugin page: status, latest translated changelog, settings" width="760"></p>
 
 - **Banner**: on the dashboard home page, when an update exists. *See what's new* opens the release notes window; *Hide* hides the banner until the next release.
-- **Plugin page** (dashboard menu → *Release Check*): check status and a *Check now* button, then the latest translated changelog, then the settings in a collapsible panel (Check, Display and Translation tabs). Like the banner, it follows your interface language.
+- **Plugin page** (dashboard menu → *Release Check*): check status and a *Check now* button, then the latest translated changelog, then the settings in a collapsible panel (Check, Display, Translation and Notifications tabs). Like the banner, it follows your interface language.
+- **Notifications**: each administrator gets a message once per release in their open Jellyfin sessions, or at their next sign-in. Optionally, the new release is also sent to ntfy, Discord, Telegram or a JSON webhook (Home Assistant, n8n, Apprise…). A button sends a test notification.
 - **Scheduled task** *Check for a new Jellyfin release*: at startup, then every 6 hours (configurable in Scheduled Tasks).
 
 ### Banner display
@@ -104,6 +106,7 @@ All routes except the script require an administrator.
 | `GET /ReleaseCheck/Status` | Installed version, newer releases, latest release, last check date |
 | `POST /ReleaseCheck/Check` | Queries GitHub right away |
 | `GET /ReleaseCheck/Changelog?tag=v12.5.0&lang=de` | Release notes, original and translated |
+| `POST /ReleaseCheck/TestNotification` | Sends a test notification (caller's sessions and external service); returns the errors |
 | `GET /ReleaseCheck/ClientScript` | Banner script (public) |
 
 ## License

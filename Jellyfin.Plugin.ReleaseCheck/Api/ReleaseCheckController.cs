@@ -1,5 +1,6 @@
 using Jellyfin.Plugin.ReleaseCheck.Services;
 using MediaBrowser.Common.Api;
+using MediaBrowser.Controller.Net;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,7 +24,11 @@ public sealed record ChangelogResponse(
 [Authorize(Policy = Policies.RequiresElevation)]
 [Route("ReleaseCheck")]
 [Produces("application/json")]
-public class ReleaseCheckController(ReleaseService releases, TranslationService translator) : ControllerBase
+public class ReleaseCheckController(
+    ReleaseService releases,
+    TranslationService translator,
+    NotificationService notifications,
+    IAuthorizationContext authorization) : ControllerBase
 {
     /// <summary>Indique si une mise à jour est disponible.</summary>
     [HttpGet("Status")]
@@ -62,6 +67,15 @@ public class ReleaseCheckController(ReleaseService releases, TranslationService 
             result.Language,
             result.Translated,
             result.Error);
+    }
+
+    /// <summary>Envoie une notification de test (message dans vos sessions et service externe), avec la dernière version publiée.</summary>
+    [HttpPost("TestNotification")]
+    public async Task<IReadOnlyList<string>> TestNotification(CancellationToken cancellationToken)
+    {
+        await releases.GetStatusAsync(cancellationToken).ConfigureAwait(false);
+        var auth = await authorization.GetAuthorizationInfo(HttpContext).ConfigureAwait(false);
+        return await notifications.SendTestAsync(auth.UserId, releases.LatestRelease, releases.CurrentVersion, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Script du bandeau, chargé par toutes les pages de l'interface web (avant connexion compris).</summary>
