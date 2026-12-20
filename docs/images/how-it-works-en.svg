@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="How it works: the plugin reads releases on GitHub, has the notes translated, then shows them in Jellyfin">
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="900" height="260" rx="14" fill="#101010"/>
+
+    <!-- GitHub -->
+    <g transform="translate(30,80)">
+      <rect width="170" height="100" rx="10" fill="#1f1f1f" stroke="#ffffff" stroke-opacity=".15"/>
+      <text x="85" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">GitHub</text>
+      <text x="85" y="64" text-anchor="middle" font-size="12" fill="#a8a8a8">releases and notes</text>
+      <text x="85" y="80" text-anchor="middle" font-size="12" fill="#a8a8a8">from jellyfin/jellyfin</text>
+    </g>
+
+    <!-- Plugin -->
+    <g transform="translate(300,60)">
+      <rect width="200" height="140" rx="10" fill="#8a5cf0" fill-opacity=".2" stroke="#8a5cf0"/>
+      <text x="100" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Release Check</text>
+      <text x="100" y="68" text-anchor="middle" font-size="12" fill="#d8d0f5">compares versions</text>
+      <text x="100" y="86" text-anchor="middle" font-size="12" fill="#d8d0f5">keeps formatting intact</text>
+      <text x="100" y="104" text-anchor="middle" font-size="12" fill="#d8d0f5">caches translations</text>
+      <text x="100" y="124" text-anchor="middle" font-size="11" fill="#a99fd0">every 6 hours</text>
+    </g>
+
+    <!-- Traduction -->
+    <g transform="translate(320,212)">
+      <text x="80" y="20" text-anchor="middle" font-size="12" fill="#a8a8a8">Google · LibreTranslate · DeepL</text>
+    </g>
+    <path d="M400 200 v12" stroke="#8a5cf0" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- Sorties -->
+    <g font-size="13">
+      <g transform="translate(600,28)">
+        <rect width="270" height="56" rx="10" fill="#00a4dc" fill-opacity=".16" stroke="#00a4dc"/>
+        <text x="20" y="25" font-weight="700" fill="#ffffff">Dashboard banner</text>
+        <text x="20" y="43" font-size="12" fill="#b9c4cc">“Jellyfin 12.5.0 is available”</text>
+      </g>
+      <g transform="translate(600,102)">
+        <rect width="270" height="56" rx="10" fill="#00a4dc" fill-opacity=".16" stroke="#00a4dc"/>
+        <text x="20" y="25" font-weight="700" fill="#ffffff">Plugin page</text>
+        <text x="20" y="43" font-size="12" fill="#b9c4cc">status and translated changelog</text>
+      </g>
+      <g transform="translate(600,176)">
+        <rect width="270" height="56" rx="10" fill="#00a4dc" fill-opacity=".16" stroke="#00a4dc"/>
+        <text x="20" y="25" font-weight="700" fill="#ffffff">Activity log</text>
+        <text x="20" y="43" font-size="12" fill="#b9c4cc">one entry per new release</text>
+      </g>
+    </g>
+
+    <!-- Flèches -->
+    <g fill="none" stroke="#8c8c8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M204 130 H292"/><path d="M284 122 l8 8 l-8 8"/>
+      <path d="M504 120 C550 120 550 56 592 56"/><path d="M584 49 l8 7 l-8 7"/>
+      <path d="M504 130 H592"/><path d="M584 122 l8 8 l-8 8"/>
+      <path d="M504 140 C550 140 550 204 592 204"/><path d="M584 197 l8 7 l-8 7"/>
+    </g>
+  </g>
+</svg>

@@ -9,6 +9,8 @@
   <a href="https://github.com/abarthau/jellyfin-plugin-release-check/wiki"><img alt="Documentation" src="https://img.shields.io/badge/documentation-wiki-555"></a>
 </p>
 
+<p align="center"><b>🇫🇷 Français</b> · <a href="README.en.md">🇬🇧 English</a></p>
+
 # Release Check pour Jellyfin
 
 Plugin Jellyfin qui :

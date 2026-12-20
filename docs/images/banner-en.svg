@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Release Check: what's new in Jellyfin, right on your dashboard, in your language">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14112b"/>
+      <stop offset="1" stop-color="#0b1d2e"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a5cf0"/>
+      <stop offset="1" stop-color="#00a4dc"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1280" height="400" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="400" fill="url(#bg)"/>
+    <circle cx="1130" cy="-40" r="260" fill="#8a5cf0" opacity=".10"/>
+    <circle cx="760" cy="460" r="220" fill="#00a4dc" opacity=".08"/>
+    <g fill="#ffffff" opacity=".06">
+      <circle cx="80" cy="330" r="3"/><circle cx="120" cy="300" r="2"/><circle cx="560" cy="60" r="3"/>
+      <circle cx="620" cy="350" r="2"/><circle cx="480" cy="370" r="3"/><circle cx="1220" cy="360" r="3"/>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <!-- Titre -->
+    <g transform="translate(70,92)">
+      <rect width="64" height="64" rx="16" fill="url(#brand)"/>
+      <path d="M32 15 a17 17 0 1 1 -16 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M10 24 L17 27 L20 19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 42 V28 M26 34 L32 28 L38 34" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="84" y="47" font-size="48" font-weight="700" fill="#ffffff">Release Check</text>
+    </g>
+    <text x="70" y="208" font-size="25" fill="#d8d4ee">What's new in Jellyfin,</text>
+    <text x="70" y="242" font-size="25" fill="#d8d4ee">right on your dashboard, <tspan fill="#5fd0f5" font-weight="600">in your language</tspan>.</text>
+
+    <g font-size="15" font-weight="600">
+      <rect x="70" y="282" width="146" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="143" y="304" text-anchor="middle" fill="#e6e3f5">Jellyfin 12.4+</text>
+      <rect x="228" y="282" width="186" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="321" y="304" text-anchor="middle" fill="#e6e3f5">Jellyfin plugin</text>
+      <rect x="426" y="282" width="134" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="493" y="304" text-anchor="middle" fill="#e6e3f5">Open source</text>
+    </g>
+
+    <!-- Fenêtre d'illustration -->
+    <g transform="translate(700,46)">
+      <rect width="520" height="308" rx="14" fill="#181818" stroke="#ffffff" stroke-opacity=".12"/>
+      <path d="M0 14 a14 14 0 0 1 14 -14 h492 a14 14 0 0 1 14 14 v20 h-520 z" fill="#232323"/>
+      <circle cx="22" cy="17" r="5" fill="#ff5f57"/><circle cx="40" cy="17" r="5" fill="#febc2e"/><circle cx="58" cy="17" r="5" fill="#28c840"/>
+      <text x="260" y="22" text-anchor="middle" font-size="12" fill="#8c8c8c">Dashboard</text>
+
+      <!-- Bandeau de mise à jour -->
+      <g transform="translate(20,50)">
+        <rect width="480" height="66" rx="8" fill="#00a4dc" fill-opacity=".16"/>
+        <rect width="4" height="66" fill="#00a4dc"/>
+        <circle cx="34" cy="33" r="15" fill="#00a4dc"/>
+        <path d="M34 41 V26 M28 32 L34 26 L40 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="60" y="29" font-size="15" font-weight="700" fill="#ffffff">Jellyfin 12.5.0 is available</text>
+        <text x="60" y="48" font-size="12" fill="#b9c4cc">installed version: 12.4.0</text>
+        <rect x="312" y="19" width="104" height="28" rx="5" fill="#00a4dc"/>
+        <text x="364" y="37" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">What's new</text>
+        <rect x="424" y="19" width="44" height="28" rx="5" fill="#ffffff" fill-opacity=".12"/>
+        <path d="M440 27 l12 12 M452 27 l-12 12" stroke="#ddd" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Changelog traduit -->
+      <g transform="translate(20,130)">
+        <rect width="480" height="160" rx="8" fill="#222222"/>
+        <text x="18" y="28" font-size="15" font-weight="700" fill="#ffffff">What's new in Jellyfin 12.5.0</text>
+        <rect x="290" y="13" width="66" height="22" rx="11" fill="#00a4dc"/>
+        <text x="323" y="28" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Translated</text>
+        <rect x="362" y="13" width="66" height="22" rx="11" fill="none" stroke="#ffffff" stroke-opacity=".3"/>
+        <text x="395" y="28" text-anchor="middle" font-size="11" fill="#ccc">Original</text>
+        <rect x="434" y="13" width="30" height="22" rx="11" fill="#8a5cf0"/>
+        <text x="449" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DE</text>
+        <text x="18" y="58" font-size="12" fill="#e8e8e8">🚀 Schnelleres Laden großer Bibliotheken</text>
+        <g font-size="12" fill="#c8c8c8">
+          <circle cx="24" cy="78" r="2.5" fill="#00a4dc"/><text x="34" y="82">Absturz behoben bei <tspan font-family="Consolas, monospace" fill="#f0c674">playbackInfo</tspan> <tspan fill="#5fb8e6">#1234</tspan></text>
+          <circle cx="24" cy="100" r="2.5" fill="#00a4dc"/><text x="34" y="104">Aktualisierung auf .NET 10.0.14 <tspan fill="#5fb8e6">@crobibero</tspan></text>
+          <circle cx="24" cy="122" r="2.5" fill="#00a4dc"/><text x="34" y="126">Neue Untertitel für Live-TV</text>
+        </g>
+        <rect x="18" y="140" width="150" height="6" rx="3" fill="#ffffff" fill-opacity=".08"/>
+        <rect x="176" y="140" width="90" height="6" rx="3" fill="#ffffff" fill-opacity=".08"/>
+      </g>
+    </g>
+  </g>
+</svg>

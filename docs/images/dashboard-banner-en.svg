@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Banner “Jellyfin 12.5.0 is available” at the top of the dashboard home page">
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="900" height="380" rx="14" fill="#101010"/>
+    <path d="M0 14 a14 14 0 0 1 14 -14 h872 a14 14 0 0 1 14 14 v22 h-900 z" fill="#202020"/>
+    <circle cx="22" cy="18" r="5" fill="#ff5f57"/><circle cx="40" cy="18" r="5" fill="#febc2e"/><circle cx="58" cy="18" r="5" fill="#28c840"/>
+    <rect x="300" y="8" width="300" height="20" rx="10" fill="#101010"/>
+    <text x="450" y="22" text-anchor="middle" font-size="11" fill="#8c8c8c">jellyfin.local/web/#/dashboard</text>
+
+    <!-- Menu latéral -->
+    <rect x="0" y="36" width="190" height="344" fill="#181818"/>
+    <g font-size="13" fill="#bdbdbd">
+      <rect x="10" y="56" width="170" height="30" rx="6" fill="#00a4dc" fill-opacity=".18"/>
+      <rect x="10" y="56" width="3" height="30" fill="#00a4dc"/>
+      <text x="40" y="76" fill="#ffffff" font-weight="600">Dashboard</text>
+      <text x="40" y="110">Settings</text>
+      <text x="40" y="140">Users</text>
+      <text x="40" y="170">Libraries</text>
+      <text x="40" y="200">Plugins</text>
+      <text x="40" y="230">Scheduled Tasks</text>
+      <text x="40" y="260" fill="#5fd0f5">Release Check</text>
+      <text x="40" y="290">Logs</text>
+    </g>
+    <g fill="#5c5c5c"><circle cx="26" cy="106" r="5"/><circle cx="26" cy="136" r="5"/><circle cx="26" cy="166" r="5"/><circle cx="26" cy="196" r="5"/><circle cx="26" cy="226" r="5"/><circle cx="26" cy="286" r="5"/></g>
+    <circle cx="26" cy="72" r="5" fill="#00a4dc"/>
+    <circle cx="26" cy="256" r="5" fill="#5fd0f5"/>
+
+    <!-- Contenu -->
+    <text x="220" y="76" font-size="22" font-weight="700" fill="#ffffff">Dashboard</text>
+
+    <!-- Bandeau -->
+    <g transform="translate(220,96)">
+      <rect width="650" height="76" rx="8" fill="#00a4dc" fill-opacity=".16"/>
+      <rect width="4" height="76" fill="#00a4dc"/>
+      <circle cx="40" cy="38" r="18" fill="#00a4dc"/>
+      <path d="M40 48 V29 M33 36 L40 29 L47 36" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="72" y="34" font-size="17" font-weight="700" fill="#ffffff">Jellyfin 12.5.0 is available</text>
+      <text x="72" y="56" font-size="13" fill="#b9c4cc">installed version: 12.4.0</text>
+      <rect x="400" y="22" width="150" height="32" rx="5" fill="#00a4dc"/>
+      <text x="475" y="43" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">See what's new</text>
+      <rect x="560" y="22" width="74" height="32" rx="5" fill="#ffffff" fill-opacity=".12"/>
+      <text x="597" y="43" text-anchor="middle" font-size="13" fill="#e0e0e0">Hide</text>
+    </g>
+
+    <!-- Tuiles habituelles du tableau de bord, estompées -->
+    <g opacity=".55">
+      <rect x="220" y="192" width="316" height="160" rx="8" fill="#1e1e1e"/>
+      <text x="238" y="220" font-size="14" font-weight="600" fill="#dcdcdc">Server</text>
+      <rect x="238" y="236" width="200" height="8" rx="4" fill="#3a3a3a"/>
+      <rect x="238" y="254" width="150" height="8" rx="4" fill="#3a3a3a"/>
+      <rect x="238" y="272" width="180" height="8" rx="4" fill="#3a3a3a"/>
+      <rect x="238" y="306" width="110" height="28" rx="5" fill="#333"/>
+      <rect x="356" y="306" width="110" height="28" rx="5" fill="#333"/>
+
+      <rect x="554" y="192" width="316" height="160" rx="8" fill="#1e1e1e"/>
+      <text x="572" y="220" font-size="14" font-weight="600" fill="#dcdcdc">Activity</text>
+      <circle cx="580" cy="246" r="7" fill="#00a4dc"/>
+      <text x="596" y="251" font-size="12" fill="#e8e8e8">Jellyfin 12.5.0 is available</text>
+      <circle cx="580" cy="276" r="7" fill="#3a3a3a"/>
+      <rect x="596" y="272" width="190" height="8" rx="4" fill="#3a3a3a"/>
+      <circle cx="580" cy="306" r="7" fill="#3a3a3a"/>
+      <rect x="596" y="302" width="160" height="8" rx="4" fill="#3a3a3a"/>
+    </g>
+  </g>
+</svg>
